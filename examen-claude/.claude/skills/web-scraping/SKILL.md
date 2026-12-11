@@ -1,0 +1,47 @@
+---
+name: web-scraping
+description: Obtiene y extrae datos de una URL; APIs JSON con requests y JMESPath, páginas HTML con requests y BeautifulSoup. Usar cuando haya que extraer datos de una fuente web.
+---
+
+# 1. Elegir la herramienta según la fuente
+
+- **API JSON** → `requests` + `jmespath`. Es el caso más común (por ejemplo, dummyjson.com).
+- **Página HTML** → `requests` + `BeautifulSoup`.
+- Si el enunciado dice qué librería usar, usa esa.
+
+# 2. Inspeccionar antes de programar
+
+- Descarga la fuente una vez y revisa su estructura real: claves, anidamiento y nombres de campos.
+- Cuenta los registros. En las APIs que paginan, compara `total` con `limit` (dummyjson: `?limit=0` trae todos).
+
+# 3. Obtener los datos
+
+```python
+def obtener_json(url: str) -> dict:
+    respuesta = requests.get(url, timeout=10)
+    respuesta.raise_for_status()
+    return respuesta.json()
+```
+
+# 4. Extraer con JMESPath
+
+- Los números literales van entre backticks: `` [?totalProducts > `2`] ``
+- Filtrar por largo: `` carts[?length(products) > `2`] ``
+- Buscar texto en una lista: `recipes[?contains(join(' ', ingredients), 'rice')]` (distingue mayúsculas)
+- Elegir y renombrar campos en español: `.{id_carro: id, total_carro: total}`
+- Lista anidada: `productos: products[].{id_producto: id, titulo_producto: title}`
+- La expresión va en una constante o variable con nombre descriptivo, en varias líneas si es larga.
+- Devuelve `list[dict]`. Si quedan listas anidadas, se aplanan en Polars con `explode` + `unnest`.
+
+# 5. Extraer de HTML con BeautifulSoup
+
+- `BeautifulSoup(respuesta.text, "html.parser")`.
+- Ubica el contenedor por su estructura (un encabezado o una clase) y después los elementos repetidos (`li`, `tr`, `div`).
+- Una función que convierta cada elemento en un `dict`.
+- Para convertir textos como "12,756 km" a `int`: quita el separador de miles y el texto, y luego usa `int()`.
+
+# Reglas
+
+- Funciones separadas: obtener los datos, extraer y (en HTML) convertir cada elemento.
+- Sin `try/except` genéricos, `.get()` defensivos ni `print` de relleno.
+- Valida al final: cantidad de registros y una muestra.
