@@ -56,4 +56,5 @@ Nivel 2 (como), una funcion por responsabilidad:
 
 - `uv run examen` corre sin errores.
 - `posts.csv` existe en el cwd, con las 7 columnas indicadas y una fila por (post, tag).
+- `posts.csv` tiene 553 filas (193 posts unicos).
 - Se imprimen las dos tablas pedidas, en el orden descendente.

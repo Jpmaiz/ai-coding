@@ -45,7 +45,7 @@ def cinco_etiquetas_mas_usadas(tabla_posts: pl.DataFrame) -> pl.DataFrame:
         tabla_posts
         .group_by("etiqueta")
         .agg(pl.len().alias("cantidad"))
-        .sort("cantidad", descending=True)
+        .sort(["cantidad", "etiqueta"], descending=[True, False])
         .head(5)
     )
 
@@ -53,10 +53,10 @@ def cinco_etiquetas_mas_usadas(tabla_posts: pl.DataFrame) -> pl.DataFrame:
 def tres_usuarios_con_mas_me_gusta(tabla_posts: pl.DataFrame) -> pl.DataFrame:
     return (
         tabla_posts
-        .unique(subset=["id_post"], keep="first")
+        .unique(subset=["id_post"])
         .group_by("id_usuario")
         .agg(pl.col("me_gusta").sum().alias("total_me_gusta"))
-        .sort("total_me_gusta", descending=True)
+        .sort(["total_me_gusta", "id_usuario"], descending=[True, False])
         .head(3)
     )
 
@@ -70,5 +70,5 @@ def main() -> None:
     print("Cinco etiquetas mas usadas (descendente):")
     print(cinco_etiquetas_mas_usadas(tabla_posts))
 
-    print("\nTres usuarios con mas me_gusta:")
+    print("\nTres usuarios con mas me gusta:")
     print(tres_usuarios_con_mas_me_gusta(tabla_posts))
