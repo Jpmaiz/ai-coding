@@ -1,5 +1,3 @@
-import sys
-
 import jmespath
 import polars as pl
 import requests
@@ -17,24 +15,15 @@ products[?stock < `50`].{
 }
 """
 
-COLUMNAS_CSV: list[str] = [
-    "id_producto",
-    "titulo",
-    "categoria",
-    "precio",
-    "calificacion",
-    "nombre_revisor",
-]
 
-
-def obtener_productos(url: str) -> list[dict]:
+def obtener_json(url: str) -> dict:
     respuesta = requests.get(url)
     respuesta.raise_for_status()
-    return respuesta.json()["products"]
+    return respuesta.json()
 
 
-def extraer_productos_con_resenas(productos: list[dict]) -> list[dict]:
-    return jmespath.search(EXPRESION_JMESPATH, {"products": productos})
+def extraer_productos_con_resenas(datos: dict) -> list[dict]:
+    return jmespath.search(EXPRESION_JMESPATH, datos)
 
 
 def construir_tabla_resenas(productos_con_resenas: list[dict]) -> pl.DataFrame:
@@ -42,7 +31,6 @@ def construir_tabla_resenas(productos_con_resenas: list[dict]) -> pl.DataFrame:
         pl.DataFrame(productos_con_resenas)
         .explode("resenas")
         .unnest("resenas")
-        .select(COLUMNAS_CSV)
     )
 
 
@@ -74,9 +62,8 @@ def conteo_por_nivel(resenas: pl.DataFrame) -> pl.DataFrame:
 
 
 def main() -> None:
-    sys.stdout.reconfigure(encoding="utf-8")
-    productos = obtener_productos(URL_PRODUCTOS)
-    productos_con_resenas = extraer_productos_con_resenas(productos)
+    datos = obtener_json(URL_PRODUCTOS)
+    productos_con_resenas = extraer_productos_con_resenas(datos)
     tabla = construir_tabla_resenas(productos_con_resenas)
     guardar_csv(tabla, RUTA_CSV)
 
