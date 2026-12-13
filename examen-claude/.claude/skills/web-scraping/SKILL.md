@@ -23,6 +23,8 @@ def obtener_json(url: str) -> dict:
     return respuesta.json()
 ```
 
+- Si el sitio bloquea la petición (403/406), agregar `headers={"User-Agent": "Mozilla/5.0"}`.
+
 # 4. Extraer con JMESPath
 
 - Los números literales van entre backticks: `` [?totalProducts > `2`] ``
@@ -35,6 +37,7 @@ def obtener_json(url: str) -> dict:
 
 # 5. Extraer de HTML con BeautifulSoup
 
+- Fijar la codificación antes de `.text` si hay acentos: `respuesta.encoding = respuesta.apparent_encoding`.
 - `BeautifulSoup(respuesta.text, "html.parser")`.
 - Ubica el contenedor por su estructura (un encabezado o una clase) y después los elementos repetidos (`li`, `tr`, `div`).
 - Una función que convierta cada elemento en un `dict`.

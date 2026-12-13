@@ -23,6 +23,7 @@ description: Construye, aplana, transforma, analiza y exporta datos tabulares co
 - **Aplanar listas anidadas** (necesario antes de `write_csv`):
   `tabla.explode("productos").unnest("productos")`
 - **Guardar y leer:** `write_csv("nombre_exacto.csv")`, `pl.read_csv(...)`
+- **Enteros con nulos:** una columna `int` con `null` se exporta como `float` (`123.0`). Antes de `write_csv`, usa `fill_null` o `cast` si el enunciado espera enteros.
 - **Columna calculada:** `with_columns((pl.col("a") + pl.col("b")).alias("total"))`
 - **Agrupar:** `group_by("x").agg(pl.col("y").sum().alias("suma_y"))`
 - **Contar por grupo:** `group_by("x").agg(pl.len().alias("cantidad"))`

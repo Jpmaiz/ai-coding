@@ -19,6 +19,7 @@ disable-model-invocation: true
 - [ ] Filtro correcto (`>` o `>=`, mayúsculas en textos).
 - [ ] Orden pedido (ascendente o descendente) y top N correcto.
 - [ ] Solo las librerías permitidas (nada de pandas).
+- [ ] El CSV se abre bien (UTF-8) y los enteros no salen como `123.0`.
 
 ## B. Funciona y el resultado tiene sentido
 - [ ] Se ejecuta sin errores.

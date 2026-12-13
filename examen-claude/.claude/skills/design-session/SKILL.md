@@ -40,7 +40,7 @@ Llegar a un plan claro, detallado y aprobado por el usuario antes de escribir c�
    - Una prueba concreta (qué ejecutar o qué mirar).
    - Un criterio de éxito verificable (cantidad de filas, columnas sin listas, orden correcto).
 
-6. **Escribe el plan en `PLAN.md`**, en la carpeta del código. Muéstralo y espera la aprobación del usuario antes de implementar.
+6. **Escribe el plan en `PLAN.md`**, en la carpeta del código. Es el único archivo permitido además del archivo principal del examen (`PLAN.md` no es código). Muéstralo y espera la aprobación del usuario antes de implementar.
 
 # Reglas
 
