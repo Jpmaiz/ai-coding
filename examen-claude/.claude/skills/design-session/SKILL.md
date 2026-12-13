@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Objetivo
 
-Llegar a un plan claro, detallado y aprobado por el usuario antes de escribir código.
+Llegar rápido (el examen dura unos 15 minutos) a un plan claro, corto y aprobado por el usuario antes de escribir código.
 
 # Proceso
 
@@ -24,7 +24,7 @@ Llegar a un plan claro, detallado y aprobado por el usuario antes de escribir c�
    - Cantidad de registros. Compara `total` con `limit` por si la API pagina: dummyjson devuelve 30 por defecto y con `?limit=0` trae todos.
    - En HTML: las etiquetas y clases exactas que contienen los datos.
 
-3. **Detecta las ambigüedades y pregunta solo esas**, una a la vez, proponiendo una opción por defecto. Por ejemplo:
+3. **Detecta las ambigüedades y pregúntalas todas juntas en un solo mensaje**, cada una con una opción por defecto, para que el usuario responda de una vez. Por ejemplo:
    - "¿Más vendidos" es por cantidad o por dinero?
    - "¿Más descuentos" es en monto o en porcentaje?
    - ¿Un filtro de texto debe ignorar mayúsculas? ¿Qué cuenta como coincidencia?
@@ -40,9 +40,16 @@ Llegar a un plan claro, detallado y aprobado por el usuario antes de escribir c�
    - Una prueba concreta (qué ejecutar o qué mirar).
    - Un criterio de éxito verificable (cantidad de filas, columnas sin listas, orden correcto).
 
-6. **Escribe el plan en `PLAN.md`**, en la carpeta del código. Es el único archivo permitido además del archivo principal del examen (`PLAN.md` no es código). Muéstralo y espera la aprobación del usuario antes de implementar.
+6. **Escribe el plan en `PLAN.md`**, en la carpeta del código. Es el único archivo permitido además del archivo principal del examen (`PLAN.md` no es código). Máximo unas 60 líneas: sin repetir explicaciones. Muéstralo y espera la aprobación del usuario antes de implementar.
 
-# Reglas
+# Reglas de diseño (aplícalas desde el primer plan)
 
+- **Estructura típica** (adaptar al problema):
+  `obtener_json(url) -> dict` → `extraer_<entidad>(datos: dict) -> list[dict]` (JMESPath) → `construir_tabla_<entidad>(registros) -> pl.DataFrame` (aplanar) → `guardar_csv(tabla, ruta) -> None` → una función por pregunta de análisis → `main()`.
+- **Sin ida y vuelta:** `obtener_json` devuelve el JSON completo y JMESPath trabaja directo sobre él. No extraer una clave para después volver a envolverla.
+- **Renombrar a español en la expresión JMESPath** (`{id_producto: id, titulo: title}`), sin tildes ni ñ.
+- **Aplanar listas anidadas con Polars** (`explode` + `unnest`), nunca con bucles de Python.
+- **Una función, una tarea:** nunca "construir y guardar" o "calcular e imprimir" en la misma función.
+- **Solo lo que pide el enunciado:** no prometer orden, redondeo ni columnas extra. Si el enunciado no pide orden, no lo agregues.
 - Sin librerías extra ni pasos que el enunciado no pida.
 - El plan incluye las expresiones clave (la consulta JMESPath o los selectores HTML) para revisarlas antes de programar.

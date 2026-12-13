@@ -22,8 +22,9 @@ description: Construye, aplana, transforma, analiza y exporta datos tabulares co
 - **Crear:** `pl.DataFrame(registros)`
 - **Aplanar listas anidadas** (necesario antes de `write_csv`):
   `tabla.explode("productos").unnest("productos")`
+  Las columnas quedan en el orden de la expresión JMESPath: no hace falta un `select` para reordenarlas.
 - **Guardar y leer:** `write_csv("nombre_exacto.csv")`, `pl.read_csv(...)`
-- **Enteros con nulos:** una columna `int` con `null` se exporta como `float` (`123.0`). Antes de `write_csv`, usa `fill_null` o `cast` si el enunciado espera enteros.
+- **Tipos al exportar:** revisa el `schema` antes de `write_csv`. Polars admite enteros con nulos (se exportan vacíos, no como `123.0`). Solo si una columna que debería ser entera sale `Float64` (porque el JSON mezcla enteros y decimales), usa `cast(pl.Int64)`, y solo si el enunciado espera enteros.
 - **Columna calculada:** `with_columns((pl.col("a") + pl.col("b")).alias("total"))`
 - **Agrupar:** `group_by("x").agg(pl.col("y").sum().alias("suma_y"))`
 - **Contar por grupo:** `group_by("x").agg(pl.len().alias("cantidad"))`
@@ -40,6 +41,7 @@ Después de aplanar, los campos del registro padre (por ejemplo, el total del ca
 # Reglas
 
 - Expresiones encadenadas, sin bucles `for` sobre filas.
+- `group_by` no garantiza el orden de los grupos: ordena con `sort` solo si el enunciado pide un orden.
 - Una función por paso con significado (por ejemplo, calcular el descuento, agrupar por usuario, obtener el top). Sin funciones triviales de una sola llamada.
 - Nombres descriptivos: no usar `df`, `data` ni `resultado`. Usar `tabla_carros`, `ranking_productos`.
 - Valida: `shape`, `schema`, que no queden columnas `list` o `struct` antes del CSV, y que los resultados sean razonables.

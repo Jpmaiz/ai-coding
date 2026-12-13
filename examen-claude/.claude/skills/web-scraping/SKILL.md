@@ -23,16 +23,19 @@ def obtener_json(url: str) -> dict:
     return respuesta.json()
 ```
 
+- Devuelve el JSON **completo**: la expresión JMESPath parte de la raíz (`products[...]`). No extraigas una clave aquí para volver a envolverla después.
 - Si el sitio bloquea la petición (403/406), agregar `headers={"User-Agent": "Mozilla/5.0"}`.
 
 # 4. Extraer con JMESPath
 
+- `jmespath.search(expresion, datos)` recibe un `dict` o `list` de Python, **nunca un string JSON** (con un string devuelve `None` sin avisar).
 - Los números literales van entre backticks: `` [?totalProducts > `2`] ``
 - Filtrar por largo: `` carts[?length(products) > `2`] ``
 - Buscar texto en una lista: `recipes[?contains(join(' ', ingredients), 'rice')]` (distingue mayúsculas)
-- Elegir y renombrar campos en español: `.{id_carro: id, total_carro: total}`
+- Elegir y renombrar campos en español, sin tildes ni ñ: `.{id_carro: id, total_carro: total}`
 - Lista anidada: `productos: products[].{id_producto: id, titulo_producto: title}`
-- La expresión va en una constante o variable con nombre descriptivo, en varias líneas si es larga.
+- JMESPath no hace aritmética: los cálculos (sumas, restas, promedios) van en Polars.
+- La expresión va en una constante con nombre descriptivo, en varias líneas si es larga.
 - Devuelve `list[dict]`. Si quedan listas anidadas, se aplanan en Polars con `explode` + `unnest`.
 
 # 5. Extraer de HTML con BeautifulSoup
