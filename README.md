@@ -15,7 +15,7 @@ ai-coding/
         ├── design-session/     /design-session → plan top-down (lo llamamos nosotros)
         ├── web-scraping/       JSON con JMESPath, HTML con BeautifulSoup (automática)
         ├── polars-processing/  aplanar, agrupar, rankings, CSV (automática)
-        └── code-review/        /code-review → checklist del docente (lo llamamos nosotros)
+        └── revisar-examen/     /revisar-examen → checklist del docente (lo llamamos nosotros)
 ```
 
 **CLAUDE.md** define las reglas que se aplican siempre. **Cada skill** define cómo resolver un tipo de tarea.
@@ -39,7 +39,7 @@ Comprobación: preguntarle a Claude *"¿Qué skills tienes y qué dice CLAUDE.md
 3. "Implementa el plan paso a paso". Claude usa las skills de extracción y Polars.
 4. Ejecutar (`uv run examen`) y validar el resultado.
 5. **Commit: "Código generado por IA"**.
-6. `/code-review`, revisar la tabla de problemas y aprobar las correcciones.
+6. `/revisar-examen`, revisar la tabla de problemas y aprobar las correcciones.
 7. **Commit: "Código corregido"**.
 8. Explicar al docente en 3 o 4 líneas qué skill se usó en cada paso y por qué.
 
@@ -50,7 +50,7 @@ Comprobación: preguntarle a Claude *"¿Qué skills tienes y qué dice CLAUDE.md
 | Rol | Qué hace |
 |---|---|
 | **Piloto** (Juan Pablo) | Maneja Claude Code, aprueba los pasos y hace los commits |
-| **Revisor** | Revisa el código de la IA con el checklist de `code-review` |
+| **Revisor** | Revisa el código de la IA con el checklist de `revisar-examen` |
 | **Validador** | Compara el resultado con el enunciado y prepara la explicación |
 
 ## Criterios de calidad del docente

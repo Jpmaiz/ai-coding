@@ -28,7 +28,8 @@ description: Construye, aplana, transforma, analiza y exporta datos tabulares co
 - **Columna calculada:** `with_columns((pl.col("a") + pl.col("b")).alias("total"))`
 - **Agrupar:** `group_by("x").agg(pl.col("y").sum().alias("suma_y"))`
 - **Contar por grupo:** `group_by("x").agg(pl.len().alias("cantidad"))`
-- **Ranking y top N:** `sort("col", descending=True).head(3)`
+- **Ranking y top N, con desempate:** `sort(["cantidad", "nombre"], descending=[True, False]).head(3)`
+  Siempre agrega un segundo criterio de orden (por ejemplo, el nombre o el id) antes de `head(N)`: sin desempate, las filas empatadas salen en un orden que puede cambiar entre ejecuciones.
 - **Categorías:**
   `pl.when(cond1).then(pl.lit("bajo")).when(cond2).then(pl.lit("medio")).otherwise(pl.lit("alto"))`
 - **Texto a número:** `pl.col("c").str.replace_all(",", "").cast(pl.Int64)`

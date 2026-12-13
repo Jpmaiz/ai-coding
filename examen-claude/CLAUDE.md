@@ -13,7 +13,7 @@ Antes de escribir código, lee `referencia/ejemplo_resenas.py` (en esta carpeta)
 
 # Mapa de skills
 
-- **Proceso** (las llama el usuario): `/design-session` (plan) y `/code-review` (revisión).
+- **Proceso** (las llama el usuario): `/design-session` (plan) y `/revisar-examen` (revisión).
 - **Estrategia del examen** (automáticas): `web-scraping` (cómo estructurar la extracción) y `polars-processing` (aplanar, doble conteo, recetas). Mandan sobre las demás.
 - **Conocimiento del curso** (automáticas, consulta): `jmespath-json`, `web-scraping-bs4`, `regex-python`, `python-fundamentos-y-colecciones` y las `polars-*`. Sirven para la sintaxis exacta vista en clase.
 - Si dos skills se contradicen, manda este `CLAUDE.md` y después las de estrategia. Usa siempre la solución más simple que resuelva el enunciado.
@@ -24,7 +24,7 @@ Antes de escribir código, lee `referencia/ejemplo_resenas.py` (en esta carpeta)
 2. Implementar el plan aprobado.
 3. Ejecutar con `uv run examen` y comprobar los criterios de éxito del plan.
 4. Commit: "Código generado por IA".
-5. Revisar con `/code-review` y corregir.
+5. Revisar con `/revisar-examen` y corregir.
 6. Commit: "Código corregido".
 
 # Alcance
