@@ -9,7 +9,7 @@ El código de este proyecto está en `..\examen`
 
 # Flujo de trabajo: Plan → Ejecutar → Probar → Commit
 
-1. Planificar con `/design-session` y esperar mi aprobación.
+1. Planificar con `/design-session` y esperar mi aprobación. Antes de crear el plan, si algo no queda claro o es ambiguo por falta de información mía, pregúntame lo que necesites en lugar de asumir. Si una fuente falla o devuelve campos ausentes, informarlo y preguntar; no inventar datos.
 2. Implementar el plan aprobado.
 3. Ejecutar con `uv run` y comprobar el resultado.
 4. Commit: "Código generado por IA".
@@ -20,6 +20,8 @@ El código de este proyecto está en `..\examen`
 
 - Usar solo las librerías que pida el enunciado (normalmente `requests`, `jmespath`, `beautifulsoup4` y `polars`). Nunca pandas.
 - Hacer solo lo que pide el enunciado: nada de extras.
+- Usar siempre el archivo principal como base y única fuente del examen: no crear archivos nuevos.
+- No escribir README ni documentación salvo que el enunciado lo pida.
 - Cumplir al pie de la letra los nombres de archivos, campos, filtros y orden.
 
 # Criterios de calidad del docente
