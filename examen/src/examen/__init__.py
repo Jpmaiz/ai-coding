@@ -53,7 +53,7 @@ def cinco_etiquetas_mas_usadas(tabla_posts: pl.DataFrame) -> pl.DataFrame:
 def tres_usuarios_con_mas_me_gusta(tabla_posts: pl.DataFrame) -> pl.DataFrame:
     return (
         tabla_posts
-        .unique(subset=["id_post"])
+        .unique(subset=["id_post"], keep="first")
         .group_by("id_usuario")
         .agg(pl.col("me_gusta").sum().alias("total_me_gusta"))
         .sort("total_me_gusta", descending=True)

@@ -47,7 +47,7 @@ Nivel 2 (como), una funcion por responsabilidad:
 
 - [ ] **Obtener datos**: `requests.get` con `?limit=0` y `timeout=10`. Prueba: `len(datos["posts"]) == 251`.
 - [ ] **Extraer con JMESPath**: expresion unica, renombres en espanol. Prueba: `len(resultado) == 193` y cada dict trae `etiquetas` como lista.
-- [ ] **Aplanar**: `pl.DataFrame(...).explode("etiquetas").rename({"etiquetas": "etiqueta"})`. Prueba: columna `etiqueta` es string, no lista; filas > 193.
+- [ ] **Aplanar**: `pl.DataFrame(...).explode("etiquetas").rename({"etiquetas": "etiqueta"})`. Prueba: columna `etiqueta` es string, no lista; filas totales del CSV == 553 (suma de longitudes de `tags`).
 - [ ] **Guardar CSV**: `tabla.write_csv("posts.csv")`. Prueba: abrir el archivo y confirmar columnas `id_post,titulo,id_usuario,me_gusta,no_me_gusta,vistas,etiqueta`.
 - [ ] **Cinco etiquetas mas usadas**: `group_by("etiqueta").agg(pl.len()).sort(..., descending=True).head(5)`. Prueba: 5 filas, descendente.
 - [ ] **Tres usuarios con mas me_gusta**: `.unique(subset=["id_post"]).group_by("id_usuario").agg(pl.col("me_gusta").sum()).sort(..., descending=True).head(3)`. Prueba: 3 filas, totales coherentes (no inflados por el explode).
