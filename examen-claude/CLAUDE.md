@@ -11,6 +11,13 @@ El código de este proyecto está en `..\examen`
 
 Antes de escribir código, lee `referencia/ejemplo_resenas.py` (en esta carpeta) e imita su **estilo**: tamaño de las funciones, nombres, type hints, constantes y un `main()` que se lee como el plan. No copies su lógica: cada problema es distinto.
 
+# Mapa de skills
+
+- **Proceso** (las llama el usuario): `/design-session` (plan) y `/code-review` (revisión).
+- **Estrategia del examen** (automáticas): `web-scraping` (cómo estructurar la extracción) y `polars-processing` (aplanar, doble conteo, recetas). Mandan sobre las demás.
+- **Conocimiento del curso** (automáticas, consulta): `jmespath-json`, `web-scraping-bs4`, `regex-python`, `python-fundamentos-y-colecciones` y las `polars-*`. Sirven para la sintaxis exacta vista en clase.
+- Si dos skills se contradicen, manda este `CLAUDE.md` y después las de estrategia. Usa siempre la solución más simple que resuelva el enunciado.
+
 # Flujo de trabajo: Plan → Ejecutar → Probar → Commit
 
 1. Planificar con `/design-session` y esperar mi aprobación. Antes de crear el plan, si algo no queda claro o es ambiguo por falta de información mía, pregúntame lo que necesites en lugar de asumir. Si una fuente falla o devuelve campos ausentes, informarlo y preguntar; no inventar datos.
