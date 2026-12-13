@@ -31,9 +31,10 @@ def obtener_json(url: str) -> dict:
 - `jmespath.search(expresion, datos)` recibe un `dict` o `list` de Python, **nunca un string JSON** (con un string devuelve `None` sin avisar).
 - Los números literales van entre backticks: `` [?totalProducts > `2`] ``
 - Filtrar por largo: `` carts[?length(products) > `2`] ``
-- Buscar texto en una lista: `recipes[?contains(join(' ', ingredients), 'rice')]` (distingue mayúsculas)
+- Buscar texto en una lista: `recipes[?contains(join(' ', ingredients), 'rice')]`
+- `==` y `contains` distinguen mayúsculas: escribir el valor exactamente como está en los datos (`'IT'`, no `'it'`).
 - Elegir y renombrar campos en español, sin tildes ni ñ: `.{id_carro: id, total_carro: total}`
-- Lista anidada: `productos: products[].{id_producto: id, titulo_producto: title}`
+- Lista anidada: `productos: products[*].{id_producto: id, titulo_producto: title}` (usar `[*]`, como en el notebook del curso)
 - JMESPath no hace aritmética: los cálculos (sumas, restas, promedios) van en Polars.
 - La expresión va en una constante con nombre descriptivo, en varias líneas si es larga.
 - Devuelve `list[dict]`. Si quedan listas anidadas, se aplanan en Polars con `explode` + `unnest`.
@@ -50,4 +51,4 @@ def obtener_json(url: str) -> dict:
 
 - Funciones separadas: obtener los datos, extraer y (en HTML) convertir cada elemento.
 - Sin `try/except` genéricos, `.get()` defensivos ni `print` de relleno.
-- Valida al final: cantidad de registros y una muestra.
+- Valida al final: cantidad de registros y una muestra. Si la extracción devuelve `[]` o `None`, revisar la ortografía y las mayúsculas del filtro y de los campos antes de seguir (es una revisión al ejecutar, no código defensivo).

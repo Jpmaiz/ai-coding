@@ -1,11 +1,11 @@
 ---
 name: jmespath-json
-description: Handle JSON serialization/deserialization (`json`), HTTP JSON APIs (`requests`), and declarative JSON querying with `jmespath.search` strictly as taught in `jmespath.ipynb` (dot notation, list slicing, projections, multi-select list/hash, pipes, filters, built-in functions, `@`, `&`, and combining with Python for arithmetic). Activate whenever reading, querying, filtering, or restructuring JSON data.
+description: Handle JSON serialization/deserialization (`json`), HTTP JSON APIs (`requests`), and declarative JSON querying with `jmespath.search` strictly as taught in `01_14_APIs_json.ipynb` (dot notation, list slicing, projections, multi-select list/hash, pipes, filters, built-in functions, `@`, `&`, and combining with Python for arithmetic). Activate whenever reading, querying, filtering, or restructuring JSON data.
 ---
 
 # JSON y Consultas Declarativas con JMESPath
 
-**Notebook fuente:** `jmespath.ipynb`.  
+**Notebook fuente:** `01_14_APIs_json.ipynb`.  
 **Restricción de examen:** Utilizar únicamente `json`, `requests` y `jmespath` siguiendo los patrones exactos documentados en esta skill.
 **Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en el código del examen, todos los nombres van en español y sin ñ ni tildes.
 
@@ -67,7 +67,8 @@ resultado = jmespath.search("a.b.c.d", objeto_python)
 - **Multi-select como lista (`[expr1, expr2]`):**
   - `"persons[:2].[name, cityOfBirth.country, cityOfBirth.city]"`
 - **Multi-select como diccionario/objeto (`{clave: expr, ...}`):**
-  - `"persons[:2].{name: name, country: cityOfBirth.country}"`
+  - `"persons[:2].{nombre: name, pais: cityOfBirth.country}"` (celda 48 del notebook)
+  - A la izquierda de `:` va el **nombre nuevo, en español**; a la derecha, el **campo original** de la API.
   - Ejemplo real del notebook (USGS GeoJSON):
     ```python
     jmespath.search(
@@ -96,6 +97,7 @@ jmespath.search("empleados[0] | keys(@)", data)
 - **Literales en filtros:**
   - Strings con comillas simples: `'BO'`
   - **Números / booleanos / literales JSON entre backticks:** `` `20` ``, `` `3.0` ``
+- **`==` y `contains` distinguen mayúsculas:** escribir el valor exactamente como está en los datos (`'IT'`, no `'it'`). Un filtro mal escrito no da error: devuelve `[]`.
 
 ```python
 jmespath.search(
@@ -141,3 +143,13 @@ jmespath.search(
 items = jmespath.search("productos", productos)
 mas_barato = min(items, key=lambda p: p["precio"] - p["descuento"])
 ```
+
+---
+
+## 9. Verificar el resultado (al ejecutar, no en el código)
+
+Si `jmespath.search` devuelve `[]` o `None`, antes de seguir revisar:
+- la ortografía y las mayúsculas de los valores del filtro y de los nombres de campos;
+- que se pasó un `dict` o `list` de Python y no un string.
+
+Es una revisión al ejecutar: no agregar `if` ni código defensivo al programa.
