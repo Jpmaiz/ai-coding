@@ -2,35 +2,37 @@ import jmespath
 import polars as pl
 import requests
 
-URL_PRODUCTOS: str = "https://dummyjson.com/products?limit=0"
-RUTA_CSV: str = "reviews.csv"
+URL_POSTS: str = "https://dummyjson.com/posts?limit=0"
+RUTA_CSV: str = "posts.csv"
 
 EXPRESION_JMESPATH: str = """
-products[?stock < `50`].{
-    id_producto: id,
+posts[?views > `1000`].{
+    id_post: id,
     titulo: title,
-    categoria: category,
-    precio: price,
-    resenas: reviews[*].{calificacion: rating, nombre_revisor: reviewerName}
+    id_usuario: userId,
+    me_gusta: reactions.likes,
+    no_me_gusta: reactions.dislikes,
+    vistas: views,
+    etiquetas: tags
 }
 """
 
 
 def obtener_json(url: str) -> dict:
-    respuesta = requests.get(url)
+    respuesta = requests.get(url, timeout=10)
     respuesta.raise_for_status()
     return respuesta.json()
 
 
-def extraer_productos_con_resenas(datos: dict) -> list[dict]:
+def extraer_posts_populares(datos: dict) -> list[dict]:
     return jmespath.search(EXPRESION_JMESPATH, datos)
 
 
-def construir_tabla_resenas(productos_con_resenas: list[dict]) -> pl.DataFrame:
+def construir_tabla_posts(posts: list[dict]) -> pl.DataFrame:
     return (
-        pl.DataFrame(productos_con_resenas)
-        .explode("resenas")
-        .unnest("resenas")
+        pl.DataFrame(posts)
+        .explode("etiquetas")
+        .rename({"etiquetas": "etiqueta"})
     )
 
 
@@ -38,37 +40,35 @@ def guardar_csv(tabla: pl.DataFrame, ruta: str) -> None:
     tabla.write_csv(ruta)
 
 
-def promedio_calificacion_por_categoria(resenas: pl.DataFrame) -> pl.DataFrame:
+def cinco_etiquetas_mas_usadas(tabla_posts: pl.DataFrame) -> pl.DataFrame:
     return (
-        resenas
-        .group_by("categoria")
-        .agg(pl.col("calificacion").mean().alias("calificacion_promedio"))
-        .sort("calificacion_promedio", descending=True)
+        tabla_posts
+        .group_by("etiqueta")
+        .agg(pl.len().alias("cantidad"))
+        .sort("cantidad", descending=True)
+        .head(5)
     )
 
 
-def conteo_por_nivel(resenas: pl.DataFrame) -> pl.DataFrame:
+def tres_usuarios_con_mas_me_gusta(tabla_posts: pl.DataFrame) -> pl.DataFrame:
     return (
-        resenas
-        .with_columns(
-            pl.when(pl.col("calificacion") < 3).then(pl.lit("baja"))
-              .when(pl.col("calificacion") < 5).then(pl.lit("media"))
-              .otherwise(pl.lit("alta"))
-              .alias("nivel")
-        )
-        .group_by("nivel")
-        .agg(pl.len().alias("cantidad"))
+        tabla_posts
+        .unique(subset=["id_post"])
+        .group_by("id_usuario")
+        .agg(pl.col("me_gusta").sum().alias("total_me_gusta"))
+        .sort("total_me_gusta", descending=True)
+        .head(3)
     )
 
 
 def main() -> None:
-    datos = obtener_json(URL_PRODUCTOS)
-    productos_con_resenas = extraer_productos_con_resenas(datos)
-    tabla = construir_tabla_resenas(productos_con_resenas)
-    guardar_csv(tabla, RUTA_CSV)
+    datos = obtener_json(URL_POSTS)
+    posts_populares = extraer_posts_populares(datos)
+    tabla_posts = construir_tabla_posts(posts_populares)
+    guardar_csv(tabla_posts, RUTA_CSV)
 
-    print("Promedio de calificacion por categoria (descendente):")
-    print(promedio_calificacion_por_categoria(tabla))
+    print("Cinco etiquetas mas usadas (descendente):")
+    print(cinco_etiquetas_mas_usadas(tabla_posts))
 
-    print("\nCantidad de resenas por nivel:")
-    print(conteo_por_nivel(tabla))
+    print("\nTres usuarios con mas me_gusta:")
+    print(tres_usuarios_con_mas_me_gusta(tabla_posts))
