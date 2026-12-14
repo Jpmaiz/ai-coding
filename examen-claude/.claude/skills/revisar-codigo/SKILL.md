@@ -1,6 +1,6 @@
 ---
 name: revisar-codigo
-description: Revisa el código generado por IA con el checklist del docente, decide qué corregir y qué rechazar, y prepara la explicación del código. Usar después del commit "Código generado por IA".
+description: Revisa el código generado por IA con el checklist del docente, decide qué corregir y qué rechazar, y resume la revisión. Usar después del commit "Código generado por IA".
 disable-model-invocation: true
 ---
 
@@ -78,9 +78,4 @@ disable-model-invocation: true
 
 # Al terminar
 
-1. **Resumen de la revisión** (3 o 4 líneas): qué se corrigió, qué se rechazó y por qué.
-2. **Guía para explicar el código** (corta):
-   - Trampas detectadas en el plan (paginación, filtros, datos anidados, doble conteo).
-   - Flujo de los datos: fuente → extracción → transformación → CSV → cada respuesta.
-   - Qué corregimos en la revisión y qué rechazamos por ser defensivo.
-   - Las 3 preguntas más probables sobre el código, con una respuesta de una línea.
+**Resumen de la revisión** (3 o 4 líneas): qué se corrigió, qué se rechazó y por qué. No agregues guías, preguntas ni respuestas preparadas.
