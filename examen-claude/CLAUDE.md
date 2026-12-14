@@ -31,6 +31,7 @@ Antes de escribir código, lee `referencia/ejemplo_resenas.py` (en esta carpeta)
 
 - Usar solo las librerías que pida el enunciado (normalmente `requests`, `jmespath`, `beautifulsoup4` y `polars`). Nunca pandas.
 - Hacer solo lo que pide el enunciado: nada de extras (ni orden, redondeo o columnas que no se pidieron).
+- Reparto de tareas: JMESPath (o BeautifulSoup) **extrae y renombra**; Polars **calcula y analiza**. Nada de cálculos con Python puro (`min`, `max`, `sorted`, `lambda`, bucles) sobre los registros.
 - Usar siempre el archivo principal (`src/examen/__init__.py`) como base y única fuente del examen: no crear archivos nuevos. El único archivo extra permitido es `PLAN.md`.
 - No escribir README ni documentación salvo que el enunciado lo pida.
 - Cumplir al pie de la letra los nombres de archivos, campos, filtros y orden.

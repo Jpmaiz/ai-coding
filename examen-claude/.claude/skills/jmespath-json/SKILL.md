@@ -1,6 +1,6 @@
 ---
 name: jmespath-json
-description: Handle JSON serialization/deserialization (`json`), HTTP JSON APIs (`requests`), and declarative JSON querying with `jmespath.search` strictly as taught in `01_14_APIs_json.ipynb` (dot notation, list slicing, projections, multi-select list/hash, pipes, filters, built-in functions, `@`, `&`, and combining with Python for arithmetic). Activate whenever reading, querying, filtering, or restructuring JSON data.
+description: Handle JSON serialization/deserialization (`json`), HTTP JSON APIs (`requests`), and declarative JSON querying with `jmespath.search` strictly as taught in `01_14_APIs_json.ipynb` (dot notation, list slicing, projections, multi-select list/hash, pipes, filters, built-in functions, `@`, `&`; arithmetic is not done in JMESPath but later in Polars). Activate whenever reading, querying, filtering, or restructuring JSON data.
 ---
 
 # JSON y Consultas Declarativas con JMESPath
@@ -138,11 +138,18 @@ jmespath.search(
 
 **JMESPath solo trabaja con campos, funciones y literales; NO soporta operaciones aritméticas** (ej. `&(precio - descuento)` falla).
 
-**Solución del notebook — combinar JMESPath con Python:**
+**En el examen, los cálculos se hacen en Polars** (el análisis se pide "empleando Polars"): JMESPath extrae y renombra, y Polars calcula con una columna nueva.
 ```python
-items = jmespath.search("productos", productos)
-mas_barato = min(items, key=lambda p: p["precio"] - p["descuento"])
+tabla_productos = pl.DataFrame(jmespath.search(EXPRESION_JMESPATH, datos))
+(
+    tabla_productos
+    .with_columns((pl.col("precio") - pl.col("descuento")).alias("precio_neto"))
+    .sort("precio_neto")
+    .head(1)
+)
 ```
+
+El notebook muestra también la opción con Python puro (`min(items, key=lambda p: p["precio"] - p["descuento"])`). Solo sirve cuando no hay una tabla de Polars de por medio; en el examen no se usa.
 
 ---
 

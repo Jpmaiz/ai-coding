@@ -17,6 +17,15 @@ description: Construye, aplana, transforma, analiza y exporta datos tabulares co
 | `apply` | `map_elements` (evitar) |
 | `join(how="outer")` | `join(how="full")` |
 
+# Los cálculos se hacen siempre en Polars
+
+Todo cálculo del análisis (columnas derivadas, sumas, promedios, conteos, rankings) se hace con expresiones de Polars sobre la tabla. No usar `min`, `max`, `sorted`, `lambda` ni bucles de Python sobre los registros: el enunciado pide el análisis "empleando Polars".
+
+# Reglas de `with_columns`
+
+- **Nombre nuevo (con `alias`) agrega** una columna al final; **nombre existente reemplaza** esa columna. Usa `alias` para no pisar columnas originales sin querer.
+- Las expresiones de un mismo `with_columns` se calculan en paralelo y **no se ven entre sí**: si una columna nueva depende de otra nueva, encadena dos `with_columns`.
+
 # Recetas
 
 - **Crear:** `pl.DataFrame(registros)`

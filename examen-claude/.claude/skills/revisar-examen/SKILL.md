@@ -66,6 +66,8 @@ disable-model-invocation: true
 - [ ] **Código para el entorno, no para el problema:** `sys.stdout.reconfigure`, cambios de codificación de la consola, rutas de esta PC.
 - [ ] **Pasos redundantes:** un `select` que deja las columnas en el mismo orden, constantes que repiten lo que ya define la expresión JMESPath, conversiones de tipo innecesarias.
 - [ ] **Bucles de Python** donde Polars lo resuelve con una expresión (`explode`, `unnest`, `when/then`).
+- [ ] **Cálculos del análisis hechos en Python** (`min`, `max`, `sorted`, `lambda`, bucles) en vez de Polars: incumple "empleando Polars".
+- [ ] **`with_columns` que reemplaza una columna original sin querer** (expresión sin `alias` sobre una columna que se necesita después).
 - [ ] Nombres consistentes: la misma tabla se llama igual en todo el archivo.
 
 # Al terminar

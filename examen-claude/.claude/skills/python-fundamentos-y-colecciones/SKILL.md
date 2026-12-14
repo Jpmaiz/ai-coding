@@ -8,6 +8,7 @@ description: Use Python fundamentals, Type Hints, iterables, sequences (list, tu
 **Notebooks fuente:** `pythonIntro.ipynb`, `iterablesSecuencias.ipynb`, `secuenciasDEFINITIVO.ipynb`, `ejerciciosSecuencias.ipynb`, `noSecuencias.ipynb`.  
 **Restricción de examen:** Utilizar únicamente los conceptos, operadores, métodos y patrones documentados en esta skill.
 **Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en el código del examen, todos los nombres van en español y sin ñ ni tildes.
+**Límite con Polars:** esta skill es para lógica general de Python (type hints, colecciones, comprehensions). El análisis de datos del examen (sumar, promediar, ordenar, filtrar, rankings) se hace con Polars, no con `min`, `max`, `sorted`, `lambda` ni bucles sobre los registros.
 
 ---
 
