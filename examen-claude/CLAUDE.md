@@ -6,6 +6,7 @@ El código de este proyecto está en `..\examen`
 - Identify root causes before fixing issues. Prove with evidence, then fix.
 - Work incrementally with small steps. Validate each increment.
 - Responde siempre en español.
+- Llama a cada tarea "el problema" o "el enunciado". Las skills son herramientas generales para resolver problemas de datos en Python con lo visto en el curso; la carpeta `examen` es solo el nombre del proyecto.
 
 # Estilo de código: imita la referencia
 
