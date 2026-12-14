@@ -31,6 +31,7 @@ Todo cálculo del análisis (columnas derivadas, sumas, promedios, conteos, rank
 - **Ranking y top N, con desempate:** `sort(["cantidad", "nombre"], descending=[True, False]).head(3)`
   Siempre agrega un segundo criterio de orden (por ejemplo, el nombre o el id) antes de `head(N)`: sin desempate, las filas empatadas salen en un orden que puede cambiar entre ejecuciones.
 - **Top N por grupo (o "el mayor de cada grupo", N = 1):** `sort(["cantidad", "nombre"], descending=[True, False]).group_by("grupo", maintain_order=True).head(N)`
+- **Juntar dos fuentes** (por ejemplo posts y usuarios): `tabla_posts.join(tabla_usuarios, on="id_usuario", how="left")`. `left` conserva todas las filas de la tabla principal; `inner` solo las que tienen pareja. Lo decide el enunciado (ver `polars-joins-y-reshaping`).
 - **Categorías:**
   `pl.when(cond1).then(pl.lit("bajo")).when(cond2).then(pl.lit("medio")).otherwise(pl.lit("alto"))`
   Gana la primera condición que se cumple: en rangos, de menor a mayor. Textos siempre con `pl.lit`.
