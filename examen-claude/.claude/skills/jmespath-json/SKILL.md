@@ -6,8 +6,8 @@ description: Handle JSON serialization/deserialization (`json`), HTTP JSON APIs 
 # JSON y Consultas Declarativas con JMESPath
 
 **Notebook fuente:** `01_14_APIs_json.ipynb`.  
-**Restricción de examen:** Utilizar únicamente `json`, `requests` y `jmespath` siguiendo los patrones exactos documentados en esta skill.
-**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en el código del examen, todos los nombres van en español y sin ñ ni tildes.
+**Alcance:** Utilizar únicamente `json`, `requests` y `jmespath` siguiendo los patrones exactos documentados en esta skill.
+**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en nuestro código, todos los nombres van en español y sin ñ ni tildes.
 
 ---
 
@@ -138,7 +138,7 @@ jmespath.search(
 
 **JMESPath solo trabaja con campos, funciones y literales; NO soporta operaciones aritméticas** (ej. `&(precio - descuento)` falla).
 
-**En el examen, los cálculos se hacen en Polars** (el análisis se pide "empleando Polars"): JMESPath extrae y renombra, y Polars calcula con una columna nueva.
+**Los cálculos se hacen en Polars** (el análisis se pide "empleando Polars"): JMESPath extrae y renombra, y Polars calcula con una columna nueva.
 ```python
 tabla_productos = pl.DataFrame(jmespath.search(EXPRESION_JMESPATH, datos))
 (
@@ -149,7 +149,7 @@ tabla_productos = pl.DataFrame(jmespath.search(EXPRESION_JMESPATH, datos))
 )
 ```
 
-El notebook muestra también la opción con Python puro (`min(items, key=lambda p: p["precio"] - p["descuento"])`). Solo sirve cuando no hay una tabla de Polars de por medio; en el examen no se usa.
+El notebook muestra también la opción con Python puro (`min(items, key=lambda p: p["precio"] - p["descuento"])`). Solo sirve cuando no hay una tabla de Polars de por medio; en nuestros problemas no se usa.
 
 ---
 

@@ -6,8 +6,8 @@ description: Use Regular Expressions in Python with the standard `re` module (pa
 # Expresiones Regulares en Python (`re`)
 
 **Notebooks fuente:** `reGex.ipynb`, `expresiones_regulares.ipynb`.  
-**Restricción de examen:** Utilizar únicamente el módulo estándar `re` y los elementos documentados en esta skill. Siempre usar raw strings `r"..."`.
-**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en el código del examen, todos los nombres van en español y sin ñ ni tildes.
+**Alcance:** Utilizar únicamente el módulo estándar `re` y los elementos documentados en esta skill. Siempre usar raw strings `r"..."`.
+**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en nuestro código, todos los nombres van en español y sin ñ ni tildes.
 
 ---
 

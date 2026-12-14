@@ -6,8 +6,8 @@ description: Parse, format, extract components, filter, add/subtract durations (
 # Polars: Fechas, Horas, Duraciones y Zonas Horarias
 
 **Notebook fuente:** `groupby.ipynb` (*Trabajando con Fechas y Horas*).  
-**Restricción de examen:** Utilizar únicamente los métodos temporales, constructores y formatos documentados en esta skill.
-**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en el código del examen, todos los nombres van en español y sin ñ ni tildes.
+**Alcance:** Utilizar únicamente los métodos temporales, constructores y formatos documentados en esta skill.
+**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en nuestro código, todos los nombres van en español y sin ñ ni tildes.
 
 ---
 

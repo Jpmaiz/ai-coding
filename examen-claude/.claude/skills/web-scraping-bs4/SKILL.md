@@ -6,8 +6,8 @@ description: Perform HTML web scraping with `requests` and `BeautifulSoup` (`bs4
 # Web Scraping con `requests` y Beautiful Soup (`bs4`)
 
 **Notebooks fuente:** `01_10_web_scraping.ipynb` y `01_11_web_scraping_ejemplo.ipynb`.  
-**Restricción de examen:** Utilizar únicamente `requests`, `bs4.BeautifulSoup` con `"html.parser"` y los métodos documentados en esta skill. Evitar scraping si el sitio lo prohíbe explícitamente (`robots.txt`).
-**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en el código del examen, todos los nombres van en español y sin ñ ni tildes.
+**Alcance:** Utilizar únicamente `requests`, `bs4.BeautifulSoup` con `"html.parser"` y los métodos documentados en esta skill. Evitar scraping si el sitio lo prohíbe explícitamente (`robots.txt`).
+**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en nuestro código, todos los nombres van en español y sin ñ ni tildes.
 
 ---
 

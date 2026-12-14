@@ -6,8 +6,8 @@ description: Aggregate Polars DataFrames using `group_by().agg()`, conditional a
 # Polars: `group_by`, `group_by_dynamic`, Ventanas (`.over`) y `rank`
 
 **Notebook fuente:** `02_12_GroupBy.ipynb`.  
-**Restricción de examen:** Utilizar únicamente los métodos, parámetros y patrones documentados en esta skill.
-**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en el código del examen, todos los nombres van en español y sin ñ ni tildes.
+**Alcance:** Utilizar únicamente los métodos, parámetros y patrones documentados en esta skill.
+**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en nuestro código, todos los nombres van en español y sin ñ ni tildes.
 
 ---
 
@@ -68,7 +68,7 @@ Divide las filas en grupos y **colapsa** cada grupo a **una sola fila** (equival
   ```python
   sales.sort(["total_price", "transaction_id"], descending=[True, False]).group_by("region", maintain_order=True).head(1)
   ```
-- **Atajos directos sobre `GroupBy`** (`.len()`, `.first()`, `.sum()`…): aplican la agregación a todas las columnas no agrupadas, lo que rara vez tiene sentido (notebook). En el examen, usar siempre `.agg(...)` con expresiones y `alias` explícitos.
+- **Atajos directos sobre `GroupBy`** (`.len()`, `.first()`, `.sum()`…): aplican la agregación a todas las columnas no agrupadas, lo que rara vez tiene sentido (notebook). Usar siempre `.agg(...)` con expresiones y `alias` explícitos.
 
 ### Patrón del proyecto para rankings (una sola forma)
 - **Top N general:** `sort([valor, nombre_o_id], descending=[True, False]).head(N)`.
@@ -142,7 +142,7 @@ Calcula por grupo **conservando todas las filas originales** (equivalente a `OVE
   # Regiones con al menos 3 transacciones (conservando filas individuales)
   sales.filter(pl.len().over("region") >= 3)
   ```
-  Con empates, `max().over(...)` devuelve **todas** las filas empatadas y `rank("dense") <= N` puede devolver más de N. Para "el mayor" o "el top N de cada grupo" en el examen, usar el **Patrón del proyecto para rankings**.
+  Con empates, `max().over(...)` devuelve **todas** las filas empatadas y `rank("dense") <= N` puede devolver más de N. Para "el mayor" o "el top N de cada grupo", usar el **Patrón del proyecto para rankings**.
 - **`mapping_strategy`** (cuando la expresión cambia la longitud del grupo, como `.unique()` o `.head(2)`):
   - `"group_to_rows"` (defecto): exige 1 valor por grupo o 1 por fila (si no, `ShapeError`).
   - `"join"`: guarda el resultado como **lista** repetida en cada fila del grupo (`pl.col("product_id").unique().over("region", mapping_strategy="join").alias("product_ids")`).

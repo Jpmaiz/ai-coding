@@ -6,8 +6,8 @@ description: Handle missing values (`null_count`, `fill_null`, `drop_nulls`, `in
 # Polars: Datos Faltantes, Duplicados, Rankings y Conteos (`faltantes.ipynb`)
 
 **Notebook fuente:** `faltantes.ipynb`.  
-**Restricción de examen:** Utilizar únicamente los métodos y parámetros documentados en esta skill.
-**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en el código del examen, todos los nombres van en español y sin ñ ni tildes.
+**Alcance:** Utilizar únicamente los métodos y parámetros documentados en esta skill.
+**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en nuestro código, todos los nombres van en español y sin ñ ni tildes.
 
 ---
 
@@ -66,7 +66,7 @@ description: Handle missing values (`null_count`, `fill_null`, `drop_nulls`, `in
 
 ## 3. Extremos y Rankings (`top_k`, `bottom_k`, `rank`, nulos en `sort`)
 
-- **En el examen, para "los N mayores" (filas completas) usar el patrón del proyecto:** `sort([valor, nombre_o_id], descending=[True, False]).head(N)`. `top_k` y `bottom_k` devuelven solo los valores y no controlan los empates.
+- **Para "los N mayores" (filas completas) usar el patrón del proyecto:** `sort([valor, nombre_o_id], descending=[True, False]).head(N)`. `top_k` y `bottom_k` devuelven solo los valores y no controlan los empates.
 - `pl.col("salary").top_k(3).alias("top_3_salaries")`: los `k` valores más grandes.
 - `pl.col("salary").bottom_k(3).alias("bottom_3_salaries")`: los `k` valores más pequeños.
 - `pl.col("precio").rank(descending=True)` (mencionado en ejercicios para clasificar por precio).

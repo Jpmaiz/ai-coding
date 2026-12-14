@@ -6,8 +6,8 @@ description: Filter and partition Polars DataFrames using `filter`, `remove`, re
 # Polars: Filtrado (`filter`), Condicionales (`when/then`) y Particionado
 
 **Notebook fuente:** `02_05_El_contexto_ejecución_filter.ipynb`.  
-**Restricción de examen:** Utilizar únicamente los operadores, predicados y métodos documentados en esta skill.
-**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en el código del examen, todos los nombres van en español y sin ñ ni tildes.
+**Alcance:** Utilizar únicamente los operadores, predicados y métodos documentados en esta skill.
+**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en nuestro código, todos los nombres van en español y sin ñ ni tildes.
 
 ---
 
@@ -90,7 +90,7 @@ description: Filter and partition Polars DataFrames using `filter`, `remove`, re
 - `pl.col("col").is_duplicated()`: `True` para todas las filas cuyo valor aparece **más de 1 vez** (incluye la primera aparición).
 - `pl.col("col").is_first_distinct()`: `True` solo en la **primera aparición** de cada valor distinto (uno por categoría; útil para "primer registro" si el DF está ordenado).
 - `pl.col("col").is_last_distinct()`: `True` solo en la **última aparición** de cada valor distinto (útil para "registro más reciente" si el DF está ordenado por tiempo).
-- **En el examen**, para "el primero, el último o el mayor de cada grupo", usar el patrón único del proyecto (ver `polars-groupby`): `sort([valor, nombre_o_id], descending=[True, False]).group_by(grupo, maintain_order=True).head(N)`. `is_first_distinct` da lo mismo con N = 1, pero no sirve para N > 1.
+- Para "el primero, el último o el mayor de cada grupo", usar el patrón único del proyecto (ver `polars-groupby`): `sort([valor, nombre_o_id], descending=[True, False]).group_by(grupo, maintain_order=True).head(N)`. `is_first_distinct` da lo mismo con N = 1, pero no sirve para N > 1.
 
 ---
 
@@ -118,7 +118,7 @@ coffees.with_columns(
 
 ## 7. Particionado de DataFrames (`partition_by`)
 
-**No usar en el examen** salvo que el enunciado pida tablas separadas: devuelve una lista o un diccionario de tablas, que no se guarda en un CSV. Para resultados por grupo, usar `group_by`.
+**No usarlo** salvo que el enunciado pida tablas separadas: devuelve una lista o un diccionario de tablas, que no se guarda en un CSV. Para resultados por grupo, usar `group_by`.
 
 Divide un `DataFrame` en varios según los valores únicos de una o más columnas (acepta nombres `str` o `list[str]`, **no** expresiones):
 

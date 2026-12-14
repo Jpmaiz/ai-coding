@@ -6,8 +6,8 @@ description: Control Polars DataFrame schemas, data types, `cast`, `schema_overr
 # Polars: Ajuste de Esquema, Tipos de Datos y Limpieza (`limpiezaDatos.ipynb`)
 
 **Notebook fuente:** `limpiezaDatos.ipynb`.  
-**Restricción de examen:** Utilizar únicamente los tipos, métodos y flujos de limpieza documentados en esta skill.
-**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en el código del examen, todos los nombres van en español y sin ñ ni tildes.
+**Alcance:** Utilizar únicamente los tipos, métodos y flujos de limpieza documentados en esta skill.
+**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en nuestro código, todos los nombres van en español y sin ñ ni tildes.
 
 ---
 

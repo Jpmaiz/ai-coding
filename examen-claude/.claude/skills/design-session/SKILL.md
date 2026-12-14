@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Objetivo
 
-Llegar rápido (el examen dura unos 15 minutos) a un plan claro, corto y aprobado por el usuario antes de escribir código.
+Llegar rápido a un plan claro, corto y aprobado por el usuario antes de escribir código.
 
 # Proceso
 
@@ -40,7 +40,7 @@ Llegar rápido (el examen dura unos 15 minutos) a un plan claro, corto y aprobad
    - Una prueba concreta (qué ejecutar o qué mirar).
    - Un criterio de éxito verificable (cantidad de filas, columnas sin listas, orden correcto).
 
-6. **Escribe el plan en `PLAN.md`**, en la carpeta del código. Es el único archivo permitido además del archivo principal del examen (`PLAN.md` no es código). Máximo unas 60 líneas: sin repetir explicaciones. Muéstralo y espera la aprobación del usuario antes de implementar.
+6. **Escribe el plan en `PLAN.md`**, en la carpeta del código. Es el único archivo permitido además del archivo principal (`PLAN.md` no es código). Máximo unas 60 líneas: sin repetir explicaciones. Muéstralo y espera la aprobación del usuario antes de implementar.
 
 # Reglas de diseño (aplícalas desde el primer plan)
 

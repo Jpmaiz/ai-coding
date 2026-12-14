@@ -6,8 +6,8 @@ description: Combine Polars DataFrames using `join` (`inner`, `full`, `left`, `r
 # Polars: Joins (`join`, `join_asof`) y Reshaping (`unpivot`, `pivot`)
 
 **Notebooks fuente:** `02_06_Joins.ipynb`, `02_07_Reshaping.ipynb`.  
-**Restricción de examen:** Utilizar únicamente los tipos de join, parámetros y operaciones de reestructuración documentados en esta skill.
-**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en el código del examen, todos los nombres van en español y sin ñ ni tildes.
+**Alcance:** Utilizar únicamente los tipos de join, parámetros y operaciones de reestructuración documentados en esta skill.
+**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en nuestro código, todos los nombres van en español y sin ñ ni tildes.
 
 ---
 
@@ -29,8 +29,8 @@ description: Combine Polars DataFrames using `join` (`inner`, `full`, `left`, `r
 - **Claves de unión:**
   - Mismo nombre en ambas tablas: `on="user_id"` o `on=["store_id", "product_id"]`.
   - Nombres distintos: `left_on="id", right_on="user_id"` (o listas de columnas).
-- **Columnas duplicadas (`suffix`):** por defecto Polars añade `_right`; personalizable con `suffix="_from_plans"`. **En el examen**, el sufijo va en español (`suffix="_usuario"`): `_right` dejaría un nombre en inglés.
-- **En el examen:** si la clave se renombra igual en las dos expresiones JMESPath (por ejemplo `id_usuario`), usar `on="id_usuario"` (el notebook lo llama "más limpio").
+- **Columnas duplicadas (`suffix`):** por defecto Polars añade `_right`; personalizable con `suffix="_from_plans"`. El sufijo va **en español** (`suffix="_usuario"`): `_right` dejaría un nombre en inglés.
+- **Clave con el mismo nombre:** si la clave se renombra igual en las dos expresiones JMESPath (por ejemplo `id_usuario`), usar `on="id_usuario"` (el notebook lo llama "más limpio").
 - **Conservar ambas columnas clave (`coalesce`):** por defecto en `inner` join Polars omite la clave derecha; pasar `coalesce=False` para conservar ambas.
 - **Control de calidad de cardinalidad (`validate`):** lanza `ComputeError` si hay duplicados inesperados:
   - `"m:m"` (defecto, sin validación)

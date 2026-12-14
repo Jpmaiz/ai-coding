@@ -18,8 +18,8 @@ Un solo estilo en todo el código y en todas las skills:
 
 # Mapa de skills
 
-- **Proceso** (las llama el usuario): `/design-session` (plan) y `/revisar-examen` (revisión).
-- **Estrategia del examen** (automáticas): `web-scraping` (cómo estructurar la extracción) y `polars-processing` (aplanar, doble conteo, recetas). Mandan sobre las demás.
+- **Proceso** (las llama el usuario): `/design-session` (plan) y `/revisar-codigo` (revisión).
+- **Estrategia** (automáticas): `web-scraping` (cómo estructurar la extracción) y `polars-processing` (aplanar, doble conteo, recetas). Mandan sobre las demás.
 - **Conocimiento del curso** (automáticas, consulta): `jmespath-json`, `web-scraping-bs4`, `regex-python`, `python-fundamentos-y-colecciones` y las `polars-*`. Sirven para la sintaxis exacta vista en clase.
 - Si dos skills se contradicen, manda este `CLAUDE.md` y después las de estrategia. Usa siempre la solución más simple que resuelva el enunciado.
 
@@ -29,7 +29,7 @@ Un solo estilo en todo el código y en todas las skills:
 2. Implementar el plan aprobado.
 3. Ejecutar con `uv run examen` y comprobar los criterios de éxito del plan.
 4. Commit: "Código generado por IA".
-5. Revisar con `/revisar-examen` y corregir.
+5. Revisar con `/revisar-codigo` y corregir.
 6. Commit: "Código corregido".
 
 # Alcance
@@ -38,7 +38,7 @@ Un solo estilo en todo el código y en todas las skills:
 - **Usar solo lo visto en los notebooks del curso:** las funciones, métodos y parámetros que documentan las skills. No traer soluciones de otras fuentes. Si el problema parece necesitar algo que no está en las skills, preguntarme antes: nada de improvisar. La única excepción documentada es `explode` (no visto en clase): solo si el enunciado pide una fila por cada elemento de una lista anidada, y declarándolo en el plan.
 - Hacer solo lo que pide el enunciado: nada de extras (ni orden, redondeo o columnas que no se pidieron).
 - Reparto de tareas: JMESPath (o BeautifulSoup) **extrae y renombra**; Polars **calcula y analiza**. Nada de cálculos con Python puro (`min`, `max`, `sorted`, `lambda`, bucles) sobre los registros.
-- Usar siempre el archivo principal (`src/examen/__init__.py`) como base y única fuente del examen: no crear archivos nuevos. El único archivo extra permitido es `PLAN.md`.
+- Usar siempre el archivo principal (`src/examen/__init__.py`) como base y única fuente del código: no crear archivos nuevos. El único archivo extra permitido es `PLAN.md`.
 - No escribir README ni documentación salvo que el enunciado lo pida.
 - Cumplir al pie de la letra los nombres de archivos, campos, filtros y orden.
 - Nada de código para el entorno: no tocar la codificación de la consola (`sys.stdout.reconfigure`) ni usar rutas de esta PC. Si la consola de Windows no muestra bien las tablas, ejecutar con la variable de entorno `PYTHONUTF8=1`.

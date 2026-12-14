@@ -6,8 +6,8 @@ description: Create, read, inspect, select, transform, sample, slice, compute ma
 # Polars: DataFrames I, Expresiones, Contextos, `select`, `with_columns` y `sort`
 
 **Notebook fuente:** `02_02_DataFrames_I_Expresiones_y_Select.ipynb`.  
-**Restricción de examen:** Utilizar únicamente `polars as pl`, `polars.selectors as cs` y los métodos/patrones documentados en esta skill. Nunca usar `pandas`.
-**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en el código del examen, todos los nombres van en español y sin ñ ni tildes.
+**Alcance:** Utilizar únicamente `polars as pl`, `polars.selectors as cs` y los métodos/patrones documentados en esta skill. Nunca usar `pandas`.
+**Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en nuestro código, todos los nombres van en español y sin ñ ni tildes.
 
 ---
 
@@ -20,7 +20,7 @@ description: Create, read, inspect, select, transform, sample, slice, compute ma
 
   df = pl.DataFrame({"id": [1, 2, 3], "credit_score": [3.4, 6.8, 9.2]})
   ```
-- **Desde una lista de diccionarios (la forma del examen):** cada diccionario es una fila y sus claves son las columnas. Es lo que devuelve JMESPath con `[*].{nuevo: campo}`:
+- **Desde una lista de diccionarios (la forma que usamos):** cada diccionario es una fila y sus claves son las columnas. Es lo que devuelve JMESPath con `[*].{nuevo: campo}`:
   ```python
   registros = jmespath.search(EXPRESION_JMESPATH, datos)   # list[dict]
   tabla_posts = pl.DataFrame(registros)

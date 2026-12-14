@@ -1,12 +1,12 @@
 ---
-name: revisar-examen
-description: Revisa el código del examen generado por IA con el checklist del docente, decide qué corregir y qué rechazar, y prepara la defensa oral. Usar después del commit "Código generado por IA".
+name: revisar-codigo
+description: Revisa el código generado por IA con el checklist del docente, decide qué corregir y qué rechazar, y prepara la defensa oral. Usar después del commit "Código generado por IA".
 disable-model-invocation: true
 ---
 
 # Cómo trabajar
 
-- Revisa **directamente en esta conversación**: no lances subagentes ni tareas en segundo plano. El examen dura unos 15 minutos y la revisión debe tomar como máximo 2 o 3.
+- Revisa **directamente en esta conversación**: no lances subagentes ni tareas en segundo plano. La revisión debe ser rápida: 2 o 3 minutos como máximo.
 - Usa solo este checklist. No hagas una revisión genérica de "pull request".
 - Responde en español, en tablas cortas.
 
