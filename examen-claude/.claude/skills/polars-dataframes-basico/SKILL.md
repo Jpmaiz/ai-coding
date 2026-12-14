@@ -1,11 +1,11 @@
 ---
 name: polars-dataframes-basico
-description: Create, read, inspect, select, transform, sample, slice, compute math/cumulative operations, add columns with `with_columns`, and sort Polars DataFrames strictly as taught in `polars.ipynb`. Activate for any foundational Polars DataFrame construction, column selection (`pl.col`, `polars.selectors`), expressions vs contexts, row/item extraction, or sorting.
+description: Create, read, inspect, select, transform, sample, slice, compute math/cumulative operations, add columns with `with_columns`, and sort Polars DataFrames strictly as taught in `02_02_DataFrames_I_Expresiones_y_Select.ipynb`. Activate for any foundational Polars DataFrame construction, column selection (`pl.col`, `polars.selectors`), expressions vs contexts, row/item extraction, or sorting.
 ---
 
 # Polars: DataFrames I, Expresiones, Contextos, `select`, `with_columns` y `sort`
 
-**Notebook fuente:** `polars.ipynb`.  
+**Notebook fuente:** `02_02_DataFrames_I_Expresiones_y_Select.ipynb`.  
 **Restricción de examen:** Utilizar únicamente `polars as pl`, `polars.selectors as cs` y los métodos/patrones documentados en esta skill. Nunca usar `pandas`.
 **Regla de estilo:** usar la solución más simple que resuelva el enunciado (no usar funciones avanzadas si basta una simple). Los ejemplos usan los nombres del notebook, a veces en inglés; en el código del examen, todos los nombres van en español y sin ñ ni tildes.
 
@@ -19,6 +19,11 @@ description: Create, read, inspect, select, transform, sample, slice, compute ma
   import polars as pl
 
   df = pl.DataFrame({"id": [1, 2, 3], "credit_score": [3.4, 6.8, 9.2]})
+  ```
+- **Desde una lista de diccionarios (la forma del examen):** cada diccionario es una fila y sus claves son las columnas. Es lo que devuelve JMESPath con `[*].{nuevo: campo}`:
+  ```python
+  registros = jmespath.search(EXPRESION_JMESPATH, datos)   # list[dict]
+  tabla_posts = pl.DataFrame(registros)
   ```
 - **Desde CSV:**
   ```python
@@ -70,8 +75,8 @@ import polars.selectors as cs
   - Todas: `pl.all()`, `pl.col("*")`, `cs.all()`, `"*"`
   - Excluir: `pl.exclude("email", "start_date")`, `pl.all().exclude("email")`, `~cs.by_name("email")`, `cs.all() - cs.numeric()`.
 - **Renombrar en `select`:**
-  - **Preferido (buena práctica del docente):** `.alias("nuevo_nombre")` envolviendo toda la expresión entre paréntesis: `(pl.col("salary") / 12).round(2).alias("salario_mensual")`.
-  - Evitar keyword arguments (`nombre=pl.col("name")`) porque confunde con parámetros.
+  - **Estilo único del proyecto:** nombrar las columnas con `.alias("nuevo_nombre")`, envolviendo toda la expresión entre paréntesis: `(pl.col("salary") / 12).round(2).alias("salario_mensual")`.
+  - El notebook también muestra argumentos con nombre (`nombre=pl.col("name")`, celda 75), que son válidos; no se usan para mantener un solo estilo en todo el código.
   - Renombrado masivo con `.name`: `.name.to_uppercase()`, `.name.suffix("_num")`, `.name.prefix("emp_")`, `.name.map(lambda c: ...)`.
   - **Regla:** no se permiten dos columnas con el mismo nombre en un mismo `select`.
 
@@ -130,4 +135,5 @@ import polars.selectors as cs
 - `df.sort("salary")` (ascendente por defecto).
 - `df.sort("salary", descending=True)` (descendente).
 - Múltiples criterios: `df.sort(["department", "salary"], descending=[False, True])`.
+- **Rankings con `head(N)`:** agregar siempre un segundo criterio de desempate (nombre o id): `sort(["cantidad", "nombre"], descending=[True, False]).head(5)`.
 - **TRAMPA DEL NOTEBOOK:** para ordenar filas completas usa `df.sort("salary", descending=True)`. **NO** uses `df.with_columns(pl.col("salary").sort(descending=True))`, ya que eso ordenaría solo esa columna desalineándola del resto de columnas.

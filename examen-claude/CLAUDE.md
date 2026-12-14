@@ -11,6 +11,11 @@ El código de este proyecto está en `..\examen`
 
 Antes de escribir código, lee `referencia/ejemplo_resenas.py` (en esta carpeta) e imita su **estilo**: tamaño de las funciones, nombres, type hints, constantes y un `main()` que se lee como el plan. No copies su lógica: cada problema es distinto.
 
+Un solo estilo en todo el código y en todas las skills:
+- Columnas nuevas con `.alias(...)`, envolviendo toda la expresión entre paréntesis (no `nombre=pl.col(...)`).
+- Cadenas de Polars largas entre paréntesis, un método por línea.
+- Rankings con desempate: `sort([criterio, nombre_o_id], descending=[True, False]).head(N)`.
+
 # Mapa de skills
 
 - **Proceso** (las llama el usuario): `/design-session` (plan) y `/revisar-examen` (revisión).
