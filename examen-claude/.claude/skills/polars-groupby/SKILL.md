@@ -142,6 +142,7 @@ Calcula por grupo **conservando todas las filas originales** (equivalente a `OVE
   # Regiones con al menos 3 transacciones (conservando filas individuales)
   sales.filter(pl.len().over("region") >= 3)
   ```
+  Con empates, `max().over(...)` devuelve **todas** las filas empatadas y `rank("dense") <= N` puede devolver más de N. Para "el mayor" o "el top N de cada grupo" en el examen, usar el **Patrón del proyecto para rankings**.
 - **`mapping_strategy`** (cuando la expresión cambia la longitud del grupo, como `.unique()` o `.head(2)`):
   - `"group_to_rows"` (defecto): exige 1 valor por grupo o 1 por fila (si no, `ShapeError`).
   - `"join"`: guarda el resultado como **lista** repetida en cada fila del grupo (`pl.col("product_id").unique().over("region", mapping_strategy="join").alias("product_ids")`).

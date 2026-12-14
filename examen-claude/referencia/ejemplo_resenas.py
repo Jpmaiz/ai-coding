@@ -21,7 +21,7 @@ products[?stock < `50`].{
 
 
 def obtener_json(url: str) -> dict:
-    respuesta = requests.get(url, timeout=10)
+    respuesta = requests.get(url)
     respuesta.raise_for_status()
     return respuesta.json()
 

@@ -3,19 +3,9 @@ name: polars-processing
 description: Construye, aplana, transforma, analiza y exporta datos tabulares con Polars (API actual). Usar para crear el CSV y responder preguntas de análisis.
 ---
 
-# Usar solo la API actual de Polars (≥ 1.0)
+# Usar solo lo visto en los notebooks
 
-| No usar (versión vieja) | Usar |
-|---|---|
-| `groupby` | `group_by` |
-| `sort(reverse=True)` | `sort(descending=True)` |
-| `with_column` | `with_columns` |
-| `pl.count()` | `pl.len()` |
-| `str.lengths()` | `str.len_chars()` |
-| `with_row_count()` | `with_row_index()` |
-| `melt` | `unpivot` |
-| `apply` | `map_elements` (evitar) |
-| `join(how="outer")` | `join(how="full")` |
+Usa los métodos tal como aparecen en las skills (`group_by`, `with_columns`, `pl.len()`, `sort(descending=True)`). No traigas métodos o parámetros de otras fuentes: si algo no aparece en ninguna skill, pregunta antes de usarlo.
 
 # Los cálculos se hacen siempre en Polars
 
@@ -39,14 +29,16 @@ Todo cálculo del análisis (columnas derivadas, sumas, promedios, conteos, rank
 - **Contar por grupo:** `group_by("x").agg(pl.len().alias("cantidad"))`
 - **Ranking y top N, con desempate:** `sort(["cantidad", "nombre"], descending=[True, False]).head(3)`
   Siempre agrega un segundo criterio de orden (por ejemplo, el nombre o el id) antes de `head(N)`: sin desempate, las filas empatadas salen en un orden que puede cambiar entre ejecuciones.
+- **Top N por grupo (o "el mayor de cada grupo", N = 1):** `sort(["cantidad", "nombre"], descending=[True, False]).group_by("grupo", maintain_order=True).head(N)`
 - **Categorías:**
   `pl.when(cond1).then(pl.lit("bajo")).when(cond2).then(pl.lit("medio")).otherwise(pl.lit("alto"))`
+  Gana la primera condición que se cumple: en rangos, de menor a mayor. Textos siempre con `pl.lit`.
 - **Texto a número:** `pl.col("c").str.replace_all(",", "").cast(pl.Int64)`
 
 # Decisiones con `group_by`
 
 - **`filter` antes o después:** si la condición es sobre **cada fila** ("ventas mayores a 100"), `filter` **antes** del `group_by`. Si es sobre el **resultado del grupo** ("productos con ingresos totales mayores a 100"), `filter` **después** del `agg` (como `HAVING` en SQL).
-- **`group_by` u `over`:** si piden un **resumen** (una fila por grupo), `group_by().agg()`. Si piden **conservar cada fila** con un dato de su grupo, o "el mayor de cada grupo" con filas completas, `over` (en `with_columns` o `filter`).
+- **`group_by` u `over`:** si piden un **resumen** (una fila por grupo), `group_by().agg()`. Si piden **conservar cada fila** con un dato de su grupo (por ejemplo, el % del total del grupo), `over` en `with_columns`. Para **el mayor o el top N de cada grupo**, usar el patrón de rankings (no `over`).
 - **Lista en el resultado:** si aparece una columna `list[...]` que no se pidió, faltó la agregación.
 
 # Evitar el doble conteo

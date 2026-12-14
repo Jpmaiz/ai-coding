@@ -35,6 +35,7 @@ Un solo estilo en todo el código y en todas las skills:
 # Alcance
 
 - Usar solo las librerías que pida el enunciado (normalmente `requests`, `jmespath`, `beautifulsoup4` y `polars`). Nunca pandas.
+- **Usar solo lo visto en los notebooks del curso:** las funciones, métodos y parámetros que documentan las skills. No traer soluciones de otras fuentes. Si el problema parece necesitar algo que no está en las skills, preguntarme antes.
 - Hacer solo lo que pide el enunciado: nada de extras (ni orden, redondeo o columnas que no se pidieron).
 - Reparto de tareas: JMESPath (o BeautifulSoup) **extrae y renombra**; Polars **calcula y analiza**. Nada de cálculos con Python puro (`min`, `max`, `sorted`, `lambda`, bucles) sobre los registros.
 - Usar siempre el archivo principal (`src/examen/__init__.py`) como base y única fuente del examen: no crear archivos nuevos. El único archivo extra permitido es `PLAN.md`.

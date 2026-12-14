@@ -18,13 +18,12 @@ description: Obtiene y extrae datos de una URL; APIs JSON con requests y JMESPat
 
 ```python
 def obtener_json(url: str) -> dict:
-    respuesta = requests.get(url, timeout=10)
+    respuesta = requests.get(url)
     respuesta.raise_for_status()
     return respuesta.json()
 ```
 
 - Devuelve el JSON **completo**: la expresión JMESPath parte de la raíz (`products[...]`). No extraigas una clave aquí para volver a envolverla después.
-- Si el sitio bloquea la petición (403/406), agregar `headers={"User-Agent": "Mozilla/5.0"}`.
 
 # 4. Extraer con JMESPath
 

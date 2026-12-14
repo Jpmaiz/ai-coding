@@ -29,7 +29,7 @@ disable-model-invocation: true
 ## A. Cumple el requisito al pie de la letra
 - [ ] Nombre exacto del archivo de salida.
 - [ ] Todos los campos pedidos, ni más ni menos.
-- [ ] Filtro correcto (`>` o `>=`, mayúsculas en textos).
+- [ ] Filtro correcto (`>` o `>=`; `is_between` incluye los dos extremos; mayúsculas en textos).
 - [ ] Orden pedido (ascendente o descendente) y top N correcto. Sin orden ni redondeo que no se pidieron.
 - [ ] **Desempate en rankings:** todo `sort(...).head(N)` tiene un segundo criterio de orden (nombre o id).
 - [ ] Solo las librerías permitidas (nada de pandas).
@@ -43,6 +43,8 @@ disable-model-invocation: true
 - [ ] No hay doble conteo de campos del registro padre (falta `unique()`).
 - [ ] El `filter` está en el lugar correcto: **antes** del `group_by` si la condición es por fila; **después** si es sobre el resultado del grupo.
 - [ ] No aparecen columnas `list[...]` que no se pidieron (faltó `.sum()`, `.len()`…).
+- [ ] Nulos en filtros: un `!=` sobre una columna con `null` elimina esas filas. ¿Debían quedar?
+- [ ] Categorías con `when/then`: orden correcto de las condiciones (gana la primera que se cumple), textos con `pl.lit` y `otherwise` presente.
 
 ## C. Calidad (criterios del docente)
 - [ ] Responsabilidad única: ninguna función hace varias tareas.
@@ -61,7 +63,7 @@ disable-model-invocation: true
 - [ ] API vieja de Polars (`groupby`, `reverse=True`, `with_column`, `pl.count`).
 - [ ] Sintaxis de otros lenguajes (`null`, `true`, `false`).
 - [ ] Comentarios que repiten el código.
-- [ ] Funciones o librerías que el usuario no conoce: explicarlas o simplificarlas.
+- [ ] **Algo que no se vio en clase:** funciones, métodos o parámetros que no aparecen en las skills. Reemplazarlos por la forma de los notebooks.
 
 ## E. Simplificación
 - [ ] **Ida y vuelta de datos:** algo que se desarma y se vuelve a armar (por ejemplo, extraer `["products"]` y después envolverlo en `{"products": ...}`).
