@@ -48,7 +48,9 @@ disable-model-invocation: true
 
 ## C. Calidad (criterios del docente)
 - [ ] Responsabilidad única: ninguna función hace varias tareas.
-- [ ] Sin sobre-fragmentar: no hay funciones que solo envuelven una línea.
+- [ ] Niveles de abstracción acordes a la complejidad: cada función nombra un paso del problema y no mezcla el *qué* con el *cómo*. No hay funciones que no agregan significado.
+- [ ] Funciones cortas y simples: complejidad ciclomática por debajo de 7 (umbral del notebook de web scraping).
+- [ ] Enfoque funcional: list comprehensions en vez de ciclos donde sea posible.
 - [ ] Todo en español, también columnas y textos impresos. Atención a palabras en inglés escondidas: `likes`, `top`, `post`, `count`, `data`, `df`.
 - [ ] Nombres sin tildes ni ñ.
 - [ ] Nombres descriptivos (no `df`, `data`, `procesar`, `resultado`).
@@ -63,7 +65,7 @@ disable-model-invocation: true
 - [ ] API vieja de Polars (`groupby`, `reverse=True`, `with_column`, `pl.count`).
 - [ ] Sintaxis de otros lenguajes (`null`, `true`, `false`).
 - [ ] Comentarios que repiten el código.
-- [ ] **Algo que no se vio en clase:** funciones, métodos o parámetros que no aparecen en las skills. Reemplazarlos por la forma de los notebooks.
+- [ ] **Algo que no se vio en clase** (criterio del docente: "si hay librerías o funciones desconocidas, refactorizar o pedir aclaraciones"): funciones, métodos o parámetros que no aparecen en las skills. Reemplazarlos por la forma de los notebooks. La única excepción es `explode`, y solo si el enunciado lo exige y estaba declarado en el plan.
 
 ## E. Simplificación
 - [ ] **Ida y vuelta de datos:** algo que se desarma y se vuelve a armar (por ejemplo, extraer `["products"]` y después envolverlo en `{"products": ...}`).

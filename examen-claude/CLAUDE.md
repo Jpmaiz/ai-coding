@@ -35,7 +35,7 @@ Un solo estilo en todo el código y en todas las skills:
 # Alcance
 
 - Usar solo las librerías que pida el enunciado (normalmente `requests`, `jmespath`, `beautifulsoup4` y `polars`). Nunca pandas.
-- **Usar solo lo visto en los notebooks del curso:** las funciones, métodos y parámetros que documentan las skills. No traer soluciones de otras fuentes. Si el problema parece necesitar algo que no está en las skills, preguntarme antes.
+- **Usar solo lo visto en los notebooks del curso:** las funciones, métodos y parámetros que documentan las skills. No traer soluciones de otras fuentes. Si el problema parece necesitar algo que no está en las skills, preguntarme antes: nada de improvisar. La única excepción documentada es `explode` (no visto en clase): solo si el enunciado pide una fila por cada elemento de una lista anidada, y declarándolo en el plan.
 - Hacer solo lo que pide el enunciado: nada de extras (ni orden, redondeo o columnas que no se pidieron).
 - Reparto de tareas: JMESPath (o BeautifulSoup) **extrae y renombra**; Polars **calcula y analiza**. Nada de cálculos con Python puro (`min`, `max`, `sorted`, `lambda`, bucles) sobre los registros.
 - Usar siempre el archivo principal (`src/examen/__init__.py`) como base y única fuente del examen: no crear archivos nuevos. El único archivo extra permitido es `PLAN.md`.
@@ -46,7 +46,9 @@ Un solo estilo en todo el código y en todas las skills:
 # Criterios de calidad del docente
 
 - Seguir PEP 8.
-- Separar gradualmente el qué del cómo (diseño top-down).
+- Separar gradualmente el qué del cómo (diseño top-down). El número de niveles de abstracción depende de la complejidad de la tarea.
+- Funciones cortas: complejidad ciclomática por debajo de 7. Preferir el enfoque funcional (list comprehensions; evitar ciclos y condicionales).
+- "Duplicación es mejor que la abstracción incorrecta": no abstraer código parecido antes de tiempo.
 - Type hints de Python 3.12 (`list[dict]`, `-> pl.DataFrame`) en las firmas, y en el cuerpo cuando mejoren la legibilidad.
 - No mezclar español con inglés en el código: nombres de funciones, variables **y columnas** en español (los campos se renombran en la expresión JMESPath).
 - Nombres sin tildes ni ñ (`resenas`, `categoria`).

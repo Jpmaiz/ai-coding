@@ -36,15 +36,14 @@ def obtener_json(url: str) -> dict:
 - Lista anidada: `productos: products[*].{id_producto: id, titulo_producto: title}` (usar `[*]`, como en el notebook del curso)
 - JMESPath no hace aritmética: los cálculos (sumas, restas, promedios) van en Polars.
 - La expresión va en una constante con nombre descriptivo, en varias líneas si es larga.
-- Devuelve `list[dict]`. Si quedan listas anidadas, se aplanan en Polars con `explode` + `unnest`.
+- Devuelve `list[dict]`. Si quedan listas anidadas, se aplanan en Polars con `explode` + `unnest`. ⚠️ `explode` **no se vio en clase** (`unnest` sí, en Datos Faltantes): usarlo solo si el enunciado pide una fila por cada elemento de una lista anidada, y declararlo en el plan para que el usuario lo apruebe.
 
 # 5. Extraer de HTML con BeautifulSoup
 
-- Fijar la codificación antes de `.text` si hay acentos: `respuesta.encoding = respuesta.apparent_encoding`.
 - `BeautifulSoup(respuesta.text, "html.parser")`.
 - Ubica el contenedor por su estructura (un encabezado o una clase) y después los elementos repetidos (`li`, `tr`, `div`).
-- Una función que convierta cada elemento en un `dict`.
-- Para convertir textos como "12,756 km" a `int`: quita el separador de miles y el texto, y luego usa `int()`.
+- Una función por campo, una función que arme el `dict` de cada elemento y una list comprehension para la colección: `[extraer_datos(div) for div in divs]` (patrón de `web-scraping-bs4`).
+- Convertir textos a número como en el notebook: `int(texto.replace(",", ""))` para "3,504"; `float(texto.split(" ")[0])` para "18.0 mpg".
 
 # Reglas
 

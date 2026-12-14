@@ -33,7 +33,7 @@ Llegar rápido (el examen dura unos 15 minutos) a un plan claro, corto y aprobad
 4. **Diseño top-down:**
    - Nivel 1, el qué: obtener datos → extraer → aplanar o transformar → guardar CSV → responder cada pregunta.
    - Nivel 2, el cómo: una función por responsabilidad, con nombre descriptivo en español y type hints.
-   - Los niveles de abstracción dependen de la complejidad: sin funciones triviales que solo envuelven una línea.
+   - El número de niveles de abstracción depende de la complejidad de la tarea (notebook `ai_coding`). Una función corta está bien si nombra un paso del problema (como `extraer_nombre` en el notebook de web scraping); no crear funciones que no agregan significado.
 
 5. **Para cada parte del plan:**
    - Subpasos como checklist `- [ ]`.
@@ -48,8 +48,9 @@ Llegar rápido (el examen dura unos 15 minutos) a un plan claro, corto y aprobad
   `obtener_json(url) -> dict` → `extraer_<entidad>(datos: dict) -> list[dict]` (JMESPath) → `construir_tabla_<entidad>(registros) -> pl.DataFrame` (aplanar) → `guardar_csv(tabla, ruta) -> None` → una función por pregunta de análisis → `main()`.
 - **Sin ida y vuelta:** `obtener_json` devuelve el JSON completo y JMESPath trabaja directo sobre él. No extraer una clave para después volver a envolverla.
 - **Renombrar a español en la expresión JMESPath** (`{id_producto: id, titulo: title}`), sin tildes ni ñ.
-- **Aplanar listas anidadas con Polars** (`explode` + `unnest`), nunca con bucles de Python.
+- **Aplanar listas anidadas con Polars** (`explode` + `unnest`), nunca con bucles de Python. ⚠️ `explode` **no se vio en clase** (`unnest` sí, en Datos Faltantes): usarlo solo si el enunciado pide una fila por cada elemento de una lista anidada, y declararlo en el plan para que el usuario lo apruebe.
 - **Una función, una tarea:** nunca "construir y guardar" o "calcular e imprimir" en la misma función.
 - **Solo lo que pide el enunciado:** no prometer orden, redondeo ni columnas extra. Si el enunciado no pide orden, no lo agregues.
 - Sin librerías extra ni pasos que el enunciado no pida.
+- **Solo lo visto en clase:** usar las funciones y métodos de las skills. Si el problema parece necesitar algo más, no improvisar: plantearlo como pregunta en el plan.
 - El plan incluye las expresiones clave (la consulta JMESPath o los selectores HTML) para revisarlas antes de programar.

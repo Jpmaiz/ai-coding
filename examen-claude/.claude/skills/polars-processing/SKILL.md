@@ -21,6 +21,7 @@ Todo cálculo del análisis (columnas derivadas, sumas, promedios, conteos, rank
 - **Crear:** `pl.DataFrame(registros)`
 - **Aplanar listas anidadas** (necesario antes de `write_csv`):
   `tabla.explode("productos").unnest("productos")`
+  ⚠️ `explode` **no se vio en clase** (`unnest` sí, en Datos Faltantes): usarlo solo si el enunciado pide una fila por cada elemento de una lista anidada, y declararlo en el plan para que el usuario lo apruebe.
   Las columnas quedan en el orden de la expresión JMESPath: no hace falta un `select` para reordenarlas.
 - **Guardar y leer:** `write_csv("nombre_exacto.csv")`, `pl.read_csv(...)`
 - **Tipos al exportar:** revisa el `schema` antes de `write_csv`. Polars admite enteros con nulos (se exportan vacíos, no como `123.0`). Solo si una columna que debería ser entera sale `Float64` (porque el JSON mezcla enteros y decimales), usa `cast(pl.Int64)`, y solo si el enunciado espera enteros.
@@ -52,6 +53,6 @@ o bien `tabla.unique(subset=["id_carro"])` (una fila por carro, mirando solo esa
 - Expresiones encadenadas, sin bucles `for` sobre filas.
 - `group_by` no garantiza el orden de los grupos: ordena con `sort` (con desempate) solo si el enunciado pide un orden.
 - Nulos: no rellenar ni eliminar (`fill_null`, `drop_nulls`) salvo que el enunciado lo pida o el valor tenga sentido (0 ventas sí; 0 de promedio no).
-- Una función por paso con significado (por ejemplo, calcular el descuento, agrupar por usuario, obtener el top). Sin funciones triviales de una sola llamada.
+- Una función por paso con significado (por ejemplo, calcular el descuento, agrupar por usuario, obtener el top). Sin funciones que no agregan significado.
 - Nombres descriptivos: no usar `df`, `data` ni `resultado`. Usar `tabla_carros`, `ranking_productos`.
 - Valida: `shape`, `schema`, que no queden columnas `list` o `struct` antes del CSV, y que los resultados sean razonables.
