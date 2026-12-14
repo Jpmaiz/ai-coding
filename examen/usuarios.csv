@@ -1,0 +1,127 @@
+id_usuario,nombre,apellido,edad,genero,departamento
+2,Michael,Williams,36,male,Support
+3,Sophia,Brown,43,female,Research and Development
+4,James,Davis,46,male,Support
+5,Emma,Miller,31,female,Human Resources
+7,Alexander,Jones,39,male,Engineering
+9,Ethan,Martinez,34,male,Support
+10,Isabella,Anderson,32,female,Marketing
+13,Noah,Hernandez,41,male,Engineering
+14,Charlotte,Lopez,37,female,Accounting
+15,William,Gonzalez,33,male,Marketing
+17,Evelyn,Sanchez,38,female,Support
+18,Logan,Torres,32,male,Training
+20,Jackson,Evans,35,male,Legal
+22,Elijah,Stewart,34,male,Legal
+23,Chloe,Morales,40,female,Sales
+24,Mateo,Nguyen,31,male,Accounting
+26,Evelyn,Gonzalez,36,female,Accounting
+27,Daniel,Cook,42,male,Support
+29,Henry,Hill,39,male,Services
+30,Addison,Wright,33,female,Services
+31,Gabriel,Adams,37,male,Accounting
+33,Carter,Baker,32,male,Product Management
+36,Harper,Turner,34,female,Engineering
+37,Mason,Parker,35,male,Engineering
+39,Lucas,Gray,31,male,Accounting
+41,Evan,Reed,33,male,Human Resources
+43,Benjamin,Foster,35,male,Product Management
+45,Lincoln,Kelly,31,male,Research and Development
+47,Nicholas,Bailey,36,male,Research and Development
+49,Jacob,Cooper,32,male,Engineering
+50,Stella,Hughes,34,female,Research and Development
+53,Lucas,Gordon,36,male,Human Resources
+55,Owen,Fisher,32,male,Human Resources
+56,Samantha,Howard,31,female,Services
+57,Nathan,Dixon,35,male,Sales
+59,Ethan,Fletcher,34,male,Training
+60,Lillian,Simmons,33,female,Business Development
+63,Logan,Lawson,34,male,Engineering
+65,Caleb,Perkins,31,male,Engineering
+67,Gabriel,Hayes,35,male,Marketing
+69,Christopher,West,32,male,Legal
+70,Zoe,Nicholson,33,female,Human Resources
+73,Max,Russell,35,male,Accounting
+75,Ryan,Graham,32,male,Engineering
+77,Jonathan,Pierce,34,male,Training
+78,Eleanor,Tyler,31,female,Product Management
+79,Isaac,Lawrence,33,male,Marketing
+83,Dylan,Wells,35,male,Services
+85,Cameron,Burke,32,male,Training
+87,Hunter,Gordon,34,male,Support
+88,Aubrey,Wagner,31,female,Sales
+89,Brayden,Fleming,33,male,Human Resources
+93,Julian,Newton,35,male,Engineering
+95,Miles,Stevenson,32,male,Marketing
+97,Oscar,Powers,34,male,Legal
+98,Clara,Berry,31,female,Training
+99,Gavin,Stanley,33,male,Marketing
+102,John,Doe,36,male,Accounting
+103,Emily,Brown,43,female,Research and Development
+105,Emma,Wilson,32,female,Sales
+106,David,Martinez,40,male,Legal
+108,James,Garcia,46,male,Product Management
+109,Sophia,Jones,34,female,Business Development
+111,Isabella,Jackson,37,female,Product Management
+112,Alexander,Hernandez,42,male,Sales
+114,Ethan,Thompson,33,male,Engineering
+115,Charlotte,Davis,39,female,Product Management
+117,Amelia,Perez,44,female,Services
+118,Benjamin,Wilson,31,male,Research and Development
+119,Liam,Gonzalez,35,male,Support
+120,Evelyn,Walker,38,female,Research and Development
+122,Liam,Smith,45,male,Research and Development
+124,Noah,Lewis,40,male,Research and Development
+125,Logan,Lee,46,male,Training
+127,Mason,Wright,41,male,Support
+128,Grace,Green,36,female,Training
+130,Chloe,Roberts,42,female,Services
+131,Jackson,Morales,34,male,Human Resources
+133,Carter,Rivera,38,male,Support
+136,Madison,Stewart,37,female,Training
+137,Gabriel,Bailey,43,male,Support
+138,Lily,Torres,32,female,Engineering
+140,Hannah,Howard,36,female,Accounting
+141,Owen,Sullivan,44,male,Marketing
+143,Grayson,Coleman,31,male,Research and Development
+144,Ella,Cook,39,female,Support
+146,Leah,Hughes,33,female,Services
+147,Henry,Turner,45,male,Legal
+149,Wyatt,Perry,35,male,Training
+150,Stella,Morris,40,female,Services
+152,Paisley,Bell,44,female,Business Development
+153,Christian,Perez,32,male,Research and Development
+155,Nicholas,Edwards,42,male,Marketing
+156,Mila,Hernandez,34,female,Marketing
+158,Aubrey,Gutierrez,37,female,Human Resources
+159,Eli,Ward,31,male,Support
+161,James,Gonzales,45,male,Support
+165,Leo,Rivera,37,male,Research and Development
+166,Elena,Long,43,female,Research and Development
+167,Evan,Wright,32,male,Legal
+169,Jaxon,Barnes,42,male,Services
+170,Penelope,King,34,female,Sales
+172,Ariana,Ross,37,female,Accounting
+173,Asher,Scott,31,male,Human Resources
+175,Gabriel,Mitchell,45,male,Legal
+177,Xavier,Wright,38,male,Human Resources
+179,Tyler,Davis,43,male,Services
+180,Aurora,Rodriguez,32,female,Research and Development
+182,Ellie,Stewart,42,female,Legal
+183,Cameron,Perez,34,male,Support
+185,Henry,Adams,45,male,Product Management
+187,Zachary,Lee,37,male,Services
+189,Tristan,Scott,31,male,Research and Development
+190,Leah,Gutierrez,32,female,Research and Development
+191,Layla,Young,42,female,Product Management
+192,Nolan,Gonzalez,34,male,Marketing
+194,Brayden,Hill,46,male,Research and Development
+196,Lucas,Ramirez,35,male,Services
+197,Eleanor,Collins,38,female,Legal
+198,Max,Parker,33,male,Sales
+200,Adrian,Flores,44,male,Legal
+202,Caleb,Nelson,37,male,Human Resources
+203,Nova,Cooper,32,female,Marketing
+204,Mateo,Perez,46,male,Engineering
+206,Elena,Baker,35,female,Engineering
+207,Jace,Smith,42,male,Marketing
