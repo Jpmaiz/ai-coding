@@ -26,7 +26,7 @@ Divide las filas en grupos y **colapsa** cada grupo a **una sola fila** (equival
   )
   ```
 - **Reglas clave:**
-  - **Orden no garantizado** (procesamiento en paralelo): usar `maintain_order=True` para preservar orden de primera aparición, o encadenar `.sort(...)` al final (más común).
+  - **Orden no garantizado** (procesamiento en paralelo): usar `maintain_order=True` para preservar orden de primera aparición, o encadenar `.sort(...)` al final (más común). Si el orden importa, ordenar con desempate (ver "Patrón del proyecto para rankings").
   - **Ordenar por `pl.Enum`:** se ordena según el orden en que se declararon sus categorías, NO alfabéticamente.
   - **Nombres únicos:** dos agregaciones sobre la misma columna chocan si no usas `.alias(...)`.
   - **Conteos:** `pl.len()` (filas del grupo), `pl.col("c").count()` (no nulos), `pl.col("c").null_count()` (nulos).
@@ -48,6 +48,7 @@ Divide las filas en grupos y **colapsa** cada grupo a **una sola fila** (equival
 
 ### Expresiones avanzadas dentro de `.agg(...)`
 - **Sin reducir → columna `List`:** `pl.col("product_id")`, `pl.col("product_id").unique(maintain_order=True)`, `pl.col("total_price").top_k(2).sort(descending=True)`.
+  - **Cuidado:** si aparece una columna `list[...]` que el enunciado no pidió, faltó la agregación (`.sum()`, `.len()`, `.mean()`…). Una columna `list` no se puede guardar en CSV.
 - **Agregaciones condicionales (`Expr.filter` dentro de `agg`):**
   ```python
   sales.group_by("region").agg(
@@ -63,11 +64,16 @@ Divide las filas en grupos y **colapsa** cada grupo a **una sola fila** (equival
       pl.col("purchase_date").max().alias("ultima"),
   )
   ```
-- **Top-N filas completas por grupo:** ordenar primero y usar `.group_by(...).head(n)`:
+- **Top-N filas completas por grupo:** ordenar primero (con desempate) y usar `.group_by(...).head(n)`:
   ```python
-  sales.sort("total_price", descending=True).group_by("region", maintain_order=True).head(1)
+  sales.sort(["total_price", "transaction_id"], descending=[True, False]).group_by("region", maintain_order=True).head(1)
   ```
-- **Atajos directos sobre `GroupBy`:** `.len()`, `.first()`, `.last()`, `.sum()` (en `.agg()` preferir `cs.numeric().sum().name.suffix("_sum")` en vez de `.sum()` ciego sobre todas las columnas).
+- **Atajos directos sobre `GroupBy`** (`.len()`, `.first()`, `.sum()`…): aplican la agregación a todas las columnas no agrupadas, lo que rara vez tiene sentido (notebook). En el examen, usar siempre `.agg(...)` con expresiones y `alias` explícitos.
+
+### Patrón del proyecto para rankings (una sola forma)
+- **Top N general:** `sort([valor, nombre_o_id], descending=[True, False]).head(N)`.
+- **Top N por grupo:** `sort([valor, nombre_o_id], descending=[True, False]).group_by(grupo, maintain_order=True).head(N)`.
+- **`rank` solo si el enunciado pide el puesto de cada fila.** Con `"dense"`, un filtro `<= N` puede devolver más de N filas si hay empates; con `"ordinal"`, el desempate depende del orden de las filas. Ante empates, siempre un criterio explícito.
 
 ---
 

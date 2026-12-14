@@ -43,15 +43,23 @@ Todo cálculo del análisis (columnas derivadas, sumas, promedios, conteos, rank
   `pl.when(cond1).then(pl.lit("bajo")).when(cond2).then(pl.lit("medio")).otherwise(pl.lit("alto"))`
 - **Texto a número:** `pl.col("c").str.replace_all(",", "").cast(pl.Int64)`
 
+# Decisiones con `group_by`
+
+- **`filter` antes o después:** si la condición es sobre **cada fila** ("ventas mayores a 100"), `filter` **antes** del `group_by`. Si es sobre el **resultado del grupo** ("productos con ingresos totales mayores a 100"), `filter` **después** del `agg` (como `HAVING` en SQL).
+- **`group_by` u `over`:** si piden un **resumen** (una fila por grupo), `group_by().agg()`. Si piden **conservar cada fila** con un dato de su grupo, o "el mayor de cada grupo" con filas completas, `over` (en `with_columns` o `filter`).
+- **Lista en el resultado:** si aparece una columna `list[...]` que no se pidió, faltó la agregación.
+
 # Evitar el doble conteo
 
 Después de aplanar, los campos del registro padre (por ejemplo, el total del carro) se repiten en cada fila hija. Antes de sumarlos, quita los duplicados:
 `tabla.select("id_carro", "id_usuario", "total_carro", "total_con_descuento").unique()`
+o bien `tabla.unique(subset=["id_carro"])` (una fila por carro, mirando solo esa columna). `unique()` sin `subset` solo quita filas idénticas en todas las columnas.
 
 # Reglas
 
 - Expresiones encadenadas, sin bucles `for` sobre filas.
-- `group_by` no garantiza el orden de los grupos: ordena con `sort` solo si el enunciado pide un orden.
+- `group_by` no garantiza el orden de los grupos: ordena con `sort` (con desempate) solo si el enunciado pide un orden.
+- Nulos: no rellenar ni eliminar (`fill_null`, `drop_nulls`) salvo que el enunciado lo pida o el valor tenga sentido (0 ventas sí; 0 de promedio no).
 - Una función por paso con significado (por ejemplo, calcular el descuento, agrupar por usuario, obtener el top). Sin funciones triviales de una sola llamada.
 - Nombres descriptivos: no usar `df`, `data` ni `resultado`. Usar `tabla_carros`, `ranking_productos`.
 - Valida: `shape`, `schema`, que no queden columnas `list` o `struct` antes del CSV, y que los resultados sean razonables.

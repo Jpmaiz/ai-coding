@@ -13,6 +13,8 @@ description: Handle missing values (`null_count`, `fill_null`, `drop_nulls`, `in
 
 ## 1. Inspección y Relleno de Nulos (`null_count` y `fill_null`)
 
+**Cuándo usarlo:** rellenar (`fill_null`) o eliminar (`drop_nulls`) solo si el enunciado lo pide o si el valor tiene sentido: "no hubo ventas" = 0 es correcto; un promedio sin datos rellenado con 0 es falso y es mejor dejar el nulo. Agregarlo "por si acaso", sin que los datos lo necesiten, es programación defensiva.
+
 - **Conteo de nulos por columna:** `df.null_count()`.
 - **Con valor fijo:**
   ```python
@@ -64,6 +66,7 @@ description: Handle missing values (`null_count`, `fill_null`, `drop_nulls`, `in
 
 ## 3. Extremos y Rankings (`top_k`, `bottom_k`, `rank`, nulos en `sort`)
 
+- **En el examen, para "los N mayores" (filas completas) usar el patrón del proyecto:** `sort([valor, nombre_o_id], descending=[True, False]).head(N)`. `top_k` y `bottom_k` devuelven solo los valores y no controlan los empates.
 - `pl.col("salary").top_k(3).alias("top_3_salaries")`: los `k` valores más grandes.
 - `pl.col("salary").bottom_k(3).alias("bottom_3_salaries")`: los `k` valores más pequeños.
 - `pl.col("precio").rank(descending=True)` (mencionado en ejercicios para clasificar por precio).

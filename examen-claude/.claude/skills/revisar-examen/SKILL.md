@@ -41,6 +41,8 @@ disable-model-invocation: true
 - [ ] La cantidad de filas es razonable (¿la API pagina?).
 - [ ] No hay columnas con listas o structs, ni `null` inesperados (falta aplanar).
 - [ ] No hay doble conteo de campos del registro padre (falta `unique()`).
+- [ ] El `filter` está en el lugar correcto: **antes** del `group_by` si la condición es por fila; **después** si es sobre el resultado del grupo.
+- [ ] No aparecen columnas `list[...]` que no se pidieron (faltó `.sum()`, `.len()`…).
 
 ## C. Calidad (criterios del docente)
 - [ ] Responsabilidad única: ninguna función hace varias tareas.
